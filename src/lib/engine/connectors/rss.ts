@@ -67,6 +67,9 @@ export function rssConnector(cfg: RssFeedConfig): SourceConnector {
         if (r.status === 304) return r;
         if (r.status === 429) throw new ConnectorError("rate-limit", "429 Too Many Requests", Number(r.headers.get("retry-after") ?? 0) * 1000 || undefined, 429);
         if (r.status === 401 || r.status === 403) throw new ConnectorError("auth", `HTTP ${r.status}: feed refuses automated access`, undefined, r.status);
+        // A 404 on a feed that has worked before is almost always a CDN/origin blip, so it is retried like a network error.
+        // A feed that has never worked still fails immediately with the plain 404.
+        if (r.status === 404 && ctx.cursor) throw new ConnectorError("network", "HTTP 404 on a feed that previously worked (treated as transient)", 1500, 404);
         if (!r.ok) throw new ConnectorError("http", `HTTP ${r.status}`, undefined, r.status);
         return r;
       }, { log: ctx.log });
