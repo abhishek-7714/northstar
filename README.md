@@ -12,6 +12,7 @@ See `IMPLEMENTATION_STATUS.md` for exactly what is verified, unverified and inco
     npm run ingest                    # one refresh from the terminal
     npm run verify                    # 21 clustering regression cases + 27 end-to-end engine checks (local fixture feeds)
     npm run verify:clustering         # just the clustering regression suite
+    npm run verify:providers          # provider mapping/error tests (stubbed fetch)
     npm run verify:writeback          # Confluence write-back guard rails (local mock)
 
 Hosting (Docker, optional login, Confluence permissions): see `HOSTING.md`.
@@ -19,7 +20,7 @@ Hosting (Docker, optional login, Confluence permissions): see `HOSTING.md`.
 The top-bar switch chooses **Live** (ingested news) or **Demo data** (seeded illustrative stories). They are never mixed and demo stories are never labelled live.
 
 ## Architecture (src/lib/engine)
-    sources.config.json  → connectors/{rss,eventregistry}.ts → normalize.ts → store.ts (SQLite)
+    sources.config.json  → connectors/{rss,openapis,newsapis,eventregistry}.ts → normalize.ts → store.ts (SQLite)
     store.ts: article dedupe (canonical URL, content hash, headline similarity) → incremental event clustering
     intel/signals.ts + analyze.ts: relevance gate → assumption matching → impact/direction/confidence → recommendations
     ingest.ts: async jobs, per-connector isolation, retry/backoff, DB-backed lock (refresh requests coalesce)
@@ -28,7 +29,7 @@ The top-bar switch chooses **Live** (ingested news) or **Demo data** (seeded ill
 Human decisions (feedback, approvals, owner responses) live in `.data/state.json`, keyed by stable event id, so re-analysis never overwrites them.
 
 ## Operate
-- **Providers**: RSS/Atom needs no key. Event Registry needs `EVENT_REGISTRY_API_KEY`. An LLM verification layer needs `ANTHROPIC_API_KEY`.
+- **Providers**: no key needed for RSS/Atom (30 feeds), the US Federal Register, Hacker News and arXiv. Free-key providers (Guardian, NewsAPI.org, GNews, NewsData.io), SEC EDGAR (needs `SEC_USER_AGENT`) and Event Registry show "Needs credentials" until configured. Each provider has a minimum interval between runs to protect free-tier quotas. An LLM verification layer needs `ANTHROPIC_API_KEY`.
 - **Manual refresh**: the Refresh button (For You / Explore / Settings) or `curl -X POST localhost:3100/api/refresh` (returns 202 + job id; poll `GET /api/refresh?job=<id>`).
 - **Job history & source health**: Settings → Source engine, or `GET /api/refresh`, or `sqlite3 .data/northstar.db "select * from jobs order by started_at desc limit 5"`.
 - **Add an RSS feed**: append an object to `rss` in `src/lib/engine/sources.config.json` (id, name, url, category, publisher, sourceType, reliability). Fetch the URL first and confirm it parses; never guess a feed URL.

@@ -20,7 +20,7 @@ const g = globalThis as unknown as { __nsJobRunning?: string | null };
 export const STALE_MS = 75_000; // a running job must show a heartbeat within this window (beats every 20s: ~3 missed beats = dead)
 const HEARTBEAT_MS = 20_000;
 /** Wall-clock cap per provider: a slow or throttled source can delay a job by at most this much. */
-const budgetFor = (kind: string) => (kind === "eventregistry" ? 70_000 : 40_000);
+const budgetFor = (kind: string) => (kind === "rss" ? 40_000 : 70_000); // API providers query several endpoints in sequence
 const emptyStats = (): JobStats => ({ phase: "queued", connectors: {}, discovered: 0, added: 0, updated: 0, duplicates: 0, seen: 0, eventsCreated: 0, eventsUpdated: 0, analysed: 0, analysisFailed: 0, filtered: 0, newNotifications: 0, failures: [] });
 
 const rowToJob = (r: Record<string, string | null>): JobRow => ({ id: r.id!, trigger: r.trigger!, status: r.status as JobRow["status"], started_at: r.started_at!, finished_at: r.finished_at, stats: r.stats_json ? JSON.parse(r.stats_json) : emptyStats(), error: r.error });
@@ -76,6 +76,12 @@ async function execute(jobId: string, trigger: string) {
     if (!row.enabled) { stats.connectors[c.id] = { status: "skipped", fetched: 0, added: 0, duplicates: 0, error: "disabled" }; continue; }
     if (reason) { stats.connectors[c.id] = { status: "not-configured", fetched: 0, added: 0, duplicates: 0, error: reason }; d.prepare("UPDATE sources SET last_status='not-configured', last_error=?, last_attempt_at=? WHERE id=?").run(reason, nowIso(), c.id); continue; }
     if (trigger !== "manual" && row.consecutive_failures >= 3 && row.last_attempt_at && Date.now() - +new Date(row.last_attempt_at) < backoffMs(row.consecutive_failures)) { stats.connectors[c.id] = { status: "skipped", fetched: 0, added: 0, duplicates: 0, error: `backing off after ${row.consecutive_failures} failures` }; continue; }
+    // Quota guard: free API tiers have small daily quotas, so each provider has a minimum gap between runs (applies to manual refreshes too).
+    if (c.minIntervalMs && row.last_attempt_at && Date.now() - +new Date(row.last_attempt_at) < c.minIntervalMs) {
+      const mins = Math.ceil((c.minIntervalMs - (Date.now() - +new Date(row.last_attempt_at))) / 60_000);
+      stats.connectors[c.id] = { status: "skipped", fetched: 0, added: 0, duplicates: 0, error: `quota guard: next run in ~${mins} min` };
+      continue;
+    }
     stats.connectors[c.id] = { status: "pending", fetched: 0, added: 0, duplicates: 0 };
     active.push(c);
   }
@@ -114,7 +120,7 @@ async function execute(jobId: string, trigger: string) {
   };
 
   // API providers run alongside the RSS pool so one provider never blocks the others.
-  const slow = active.filter((c) => c.kind === "eventregistry");
+  const slow = active.filter((c) => c.kind !== "rss");
   const fast = active.filter((c) => !slow.includes(c));
   await Promise.all([pool(fast, 6, runOne), ...slow.map(runOne)]);
 

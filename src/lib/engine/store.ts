@@ -19,6 +19,7 @@ export function storeArticles(raw: RawArticle[]): IngestCounts {
   const ins = d.prepare(`INSERT INTO articles (id, canonical_url, original_url, headline, publisher, author, published_at, first_seen_at, last_updated_at, language, summary, full_text, source_id, connector, source_type, reliability, location_json, tags_json, entities_json, raw_json, content_hash, headline_key, dup_of)
     VALUES (@id,@canonical,@original,@headline,@publisher,@author,@published,@now,@now,@language,@summary,NULL,@source_id,@connector,@source_type,@reliability,@location,@tags,@entities,@raw,@hash,@hkey,@dup)`);
   const upd = d.prepare("UPDATE articles SET headline=@headline, summary=@summary, content_hash=@hash, headline_key=@hkey, last_updated_at=@now, processed_at=NULL, location_json=COALESCE(@location, location_json) WHERE id=@id");
+  const upgrade = d.prepare("UPDATE articles SET publisher=@publisher, source_type=@source_type, reliability=@reliability, connector=@connector, source_id=@source_id WHERE id=@id");
   const fill = d.prepare("UPDATE articles SET summary=@summary, location_json=COALESCE(location_json, @location), last_updated_at=@now WHERE id=@id");
   const now = nowIso();
 
@@ -34,8 +35,11 @@ export function storeArticles(raw: RawArticle[]): IngestCounts {
       const hkey = headlineKey(headline);
       const locJson = location ? JSON.stringify(location) : null;
 
-      const existing = getById.get(id) as { id: string; content_hash: string; summary: string | null; location_json: string | null } | undefined;
+      const existing = getById.get(id) as { id: string; content_hash: string; summary: string | null; location_json: string | null; reliability: number } | undefined;
       if (existing) {
+        // The same URL seen through a more authoritative route (e.g. a Hacker News link to a story the vendor's own feed also carries)
+        // upgrades the stored provenance, so the primary source is never recorded as a community post.
+        if (a.reliability > existing.reliability + 0.1) upgrade.run({ id, publisher: a.publisher, source_type: a.sourceType, reliability: a.reliability, connector: a.connector, source_id: a.sourceId });
         if (existing.content_hash !== hash && summary.length > 0) { upd.run({ id, headline, summary, hash, hkey, now, location: locJson }); c.updated++; }
         else if (!existing.summary && summary) { fill.run({ id, summary, location: locJson, now }); c.seen++; }
         else c.seen++;

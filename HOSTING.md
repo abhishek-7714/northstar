@@ -26,7 +26,8 @@ It does **not** fit serverless platforms (Vercel, Netlify, Lambda): there is no 
 | `NORTHSTAR_ACCESS_PASSWORD` | Optional login (HTTP Basic, user `northstar`). Unset = open. Your data here is fictional, so open is acceptable; set it if you don't want strangers triggering refreshes or using the UI. |
 | `ATLASSIAN_BASE_URL` / `ATLASSIAN_EMAIL` / `ATLASSIAN_API_TOKEN` | Switches Confluence/Jira from the snapshot to **live** reads. |
 | `ATLASSIAN_ALLOW_WRITE=true` | Allows approved proposals to be posted as Confluence comments (see below). |
-| `EVENT_REGISTRY_API_KEY`, `ANTHROPIC_API_KEY` | Optional news provider / LLM verification. |
+| `GUARDIAN_API_KEY`, `NEWSAPI_KEY`, `GNEWS_API_KEY`, `NEWSDATA_API_KEY`, `SEC_USER_AGENT`, `EVENT_REGISTRY_API_KEY` | Optional news providers; each shows "Needs credentials" until set. Enter these in the host's dashboard, never in the repo. |
+| `ANTHROPIC_API_KEY` | Optional LLM verification of analysis. |
 | `NORTHSTAR_STATE_DIR` / `NORTHSTAR_DB_PATH` | Where data lives. Must be on a persistent volume. |
 
 ## Confluence permissions (read-only → comment)

@@ -13,6 +13,205 @@
       "open-weight model"
     ]
   },
+  "federalRegister": {
+    "enabled": true,
+    "minIntervalMin": 30,
+    "queries": [
+      {
+        "id": "ai",
+        "q": "artificial intelligence"
+      },
+      {
+        "id": "model-risk",
+        "q": "model risk management"
+      },
+      {
+        "id": "third-party",
+        "q": "third-party risk management"
+      },
+      {
+        "id": "bank-cyber",
+        "q": "cybersecurity banking incident"
+      }
+    ],
+    "agencies": [
+      "comptroller-of-the-currency",
+      "federal-reserve-system",
+      "federal-deposit-insurance-corporation",
+      "consumer-financial-protection-bureau",
+      "securities-and-exchange-commission",
+      "federal-trade-commission",
+      "national-institute-of-standards-and-technology"
+    ]
+  },
+  "hackerNews": {
+    "enabled": true,
+    "minIntervalMin": 10,
+    "minPoints": 15,
+    "queries": [
+      {
+        "id": "openai",
+        "q": "OpenAI"
+      },
+      {
+        "id": "anthropic",
+        "q": "Anthropic"
+      },
+      {
+        "id": "llm-pricing",
+        "q": "LLM API pricing"
+      },
+      {
+        "id": "agents",
+        "q": "AI agents customer support"
+      },
+      {
+        "id": "open-weight",
+        "q": "open weights model"
+      }
+    ]
+  },
+  "arxiv": {
+    "enabled": true,
+    "minIntervalMin": 60,
+    "maxPerQuery": 12,
+    "queries": [
+      {
+        "id": "agent-eval",
+        "q": "all:\"agent evaluation\" AND cat:cs.AI"
+      },
+      {
+        "id": "hallucination",
+        "q": "all:hallucination AND all:LLM AND cat:cs.CL"
+      },
+      {
+        "id": "support-llm",
+        "q": "all:\"customer support\" AND all:LLM"
+      },
+      {
+        "id": "serving",
+        "q": "all:inference AND all:serving AND all:LLM AND cat:cs.DC"
+      }
+    ]
+  },
+  "sec": {
+    "enabled": true,
+    "requiresEnv": "SEC_USER_AGENT",
+    "minIntervalMin": 60,
+    "forms": [
+      "8-K",
+      "10-K",
+      "10-Q",
+      "S-1",
+      "424B4"
+    ],
+    "companies": [
+      {
+        "name": "Salesforce",
+        "cik": "1108524"
+      },
+      {
+        "name": "Amazon",
+        "cik": "1018724"
+      },
+      {
+        "name": "Alphabet",
+        "cik": "1652044"
+      },
+      {
+        "name": "Microsoft",
+        "cik": "789019"
+      },
+      {
+        "name": "NVIDIA",
+        "cik": "1045810"
+      },
+      {
+        "name": "Oracle",
+        "cik": "1341439"
+      }
+    ]
+  },
+  "guardian": {
+    "enabled": true,
+    "requiresEnv": "GUARDIAN_API_KEY",
+    "minIntervalMin": 30,
+    "queries": [
+      {
+        "id": "ai-vendors",
+        "q": "OpenAI OR Anthropic"
+      },
+      {
+        "id": "ai-reg",
+        "q": "\"AI Act\" OR \"AI regulation\""
+      },
+      {
+        "id": "banking-ai",
+        "q": "banks AND \"artificial intelligence\""
+      },
+      {
+        "id": "rupee",
+        "q": "rupee AND dollar"
+      }
+    ]
+  },
+  "newsapi": {
+    "enabled": true,
+    "requiresEnv": "NEWSAPI_KEY",
+    "minIntervalMin": 240,
+    "queries": [
+      {
+        "id": "llm-pricing",
+        "q": "OpenAI OR Anthropic pricing"
+      },
+      {
+        "id": "cx-competitors",
+        "q": "Zentrik OR Agentforce OR Zendesk"
+      },
+      {
+        "id": "ai-reg",
+        "q": "\"AI Act\" guidelines"
+      }
+    ]
+  },
+  "gnews": {
+    "enabled": true,
+    "requiresEnv": "GNEWS_API_KEY",
+    "minIntervalMin": 180,
+    "queries": [
+      {
+        "id": "llm-pricing",
+        "q": "OpenAI pricing"
+      },
+      {
+        "id": "open-weight",
+        "q": "open-weight model"
+      },
+      {
+        "id": "ai-reg",
+        "q": "EU AI Act"
+      }
+    ]
+  },
+  "newsdata": {
+    "enabled": true,
+    "requiresEnv": "NEWSDATA_API_KEY",
+    "minIntervalMin": 120,
+    "queries": [
+      {
+        "id": "ai-cx",
+        "q": "AI customer support agents"
+      },
+      {
+        "id": "inr",
+        "q": "rupee dollar"
+      },
+      {
+        "id": "bank-ai",
+        "q": "banks AI vendor regulation"
+      }
+    ]
+  },
   "rss": [
     {
       "id": "openai-news",

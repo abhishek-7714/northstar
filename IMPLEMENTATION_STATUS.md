@@ -42,8 +42,21 @@ Last verified: 22 Nov 2026. "Verified" means exercised in this repo with the res
 GDELT was dropped: from this network and from Railway it was throttled (HTTP 429), reset TLS, or returned "Invalid query", never delivered an article, and made every refresh take ~3.5 minutes. Removing it plus the earlier circuit-breaker/time-budget work (a provider can now delay a job by at most 40 s; RSS 40 s, API providers 70 s) leaves refreshes at ~20 s locally. Source registration also deletes stale rows so a removed provider can't linger in Pipeline health.
 Candidate replacements tested for reachability from this network (no key unless stated): Hacker News Algolia API works; Federal Register API works (US regulation, 1,635 AI-related documents); arXiv API works over HTTPS; Google News RSS works but its links are news.google.com redirects, not publisher URLs (provenance rule), so not recommended; Guardian and NewsAPI.org need a free key; SEC EDGAR returned 403 (needs a registered User-Agent). None of these is implemented yet.
 
+## News providers added (22 Nov 2026)
+| Provider | Key | Status |
+|---|---|---|
+| RSS/Atom (30 feeds) | none | **Verified live** |
+| US Federal Register (agency-filtered: OCC/Treasury, Fed, FDIC, CFPB, SEC, FTC, NIST) | none | **Verified live** (23 documents / 14 days from real API; regulator = primary source) |
+| Hacker News (Algolia, min 15 points) | none | **Verified live** (community: low reliability, needs corroboration) |
+| arXiv | none | **Verified live** (research: needs corroboration) |
+| Guardian, NewsAPI.org, GNews, NewsData.io | free key | Implemented; **parsing verified against documented response shapes (stubbed fetch), live acceptance unverified without a key** |
+| SEC EDGAR filings | `SEC_USER_AGENT` | Implemented; unverified (403 from this network without a registered User-Agent) |
+| Event Registry | paid key | Implemented; unverified |
+| Google News RSS | none | **Deliberately not added**: its links are news.google.com redirects, which would replace the publisher's URL and break the provenance rule |
+Safeguards: per-provider minimum interval (quota guard, also on manual refresh), fail-fast on the first auth/rate-limit/network failure, 70 s time budget per API provider, and a rule that routes weak-connection + weak-evidence items (no primary source, one publisher, only "informs/review" effects) to Explore instead of For You's Emerging list. A URL first seen via a weaker route (Hacker News) is upgraded to the stronger provenance when the authoritative source (e.g. the vendor's feed) later reports it.
+Real-run yield: the three new live providers fetched 45 articles and none of the Federal Register or Hacker News items passed the relevance gate that day: the gate working, not a fault.
+
 ## Not verified / incomplete (be sceptical of these)
-- **Event Registry: implemented, UNVERIFIED** (needs `EVENT_REGISTRY_API_KEY`; shows "Needs credentials").
 - **LLM verification layer: implemented, UNVERIFIED** (needs `ANTHROPIC_API_KEY`). Without it the rule catalogue does the analysis and every story says so under "Analysis limitations".
 - **Atlassian live REST mode: UNVERIFIED** (no API token). Internal passages come from the synced snapshot of the real site, labelled as such.
 - **Live news currently yields few For You items** (2 rupee stories at the time of verification). That is the honest output: nothing else in the real feeds connected to NexusFlow's assumptions. The engine only knows the signals in `intel/signals.ts`; developments outside that catalogue reach Explore at best.

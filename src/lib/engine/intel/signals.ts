@@ -142,7 +142,7 @@ export const SIGNALS: Signal[] = [
   },
   {
     id: "bank-ai-reg", label: "Banking regulator guidance on AI or vendors", category: "Security & compliance",
-    require: [[/\b(OCC|FDIC|Federal Reserve|CFPB|FFIEC|regulators?|Monetary Authority|\bMAS\b|PRA|EBA|\bRBI\b|Reserve Bank|supervisors?)\b/i], [/\b(AI|artificial intelligence|model risk|third[- ]party|vendors?|outsourc\w+)\b/i], [/\b(guidance|guidelines?|rules?|requirements?|framework|circular|directions?|expectations?|consultation)\b/i], [/\b(banks?|banking|financial institutions?|lenders|credit unions?)\b/i]],
+    require: [[/\b(OCC|FDIC|Federal Reserve|CFPB|FFIEC|regulators?|Monetary Authority|\bMAS\b|PRA|EBA|\bRBI\b|Reserve Bank|supervisors?|Comptroller of the Currency|Federal Deposit Insurance|Consumer Financial Protection|Securities and Exchange Commission)\b/i], [/\b(AI|artificial intelligence|model risk|third[- ]party|vendors?|outsourc\w+)\b/i], [/\b(guidance|guidelines?|rules?|requirements?|framework|circular|directions?|expectations?|consultation)\b/i], [/\b(banks?|banking|financial institutions?|lenders|credit unions?)\b/i]],
     severity: () => 68, decision: { date: "2027-01-31", label: "SOC 2 Type II report, 31 Jan 2027" }, roleWeights: { gc: 1, ceo: 0.9, vps: 0.8, cto: 0.6, vpp: 0.6 }, strategicPriority: 1, projects: ["KAN-3", "KAN-6"],
     areas: ["Project Horizon", "Banking pipeline", "Project Trust"], markets: ["North America", "Europe", "India"], direction: () => "negative",
     effects: (c) => [

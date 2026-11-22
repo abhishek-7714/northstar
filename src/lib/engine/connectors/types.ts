@@ -10,7 +10,7 @@ export interface RawArticle {
   author?: string;
   language?: string;
   sourceId: string; // configured source (feed/query) this came from
-  connector: string; // "rss" | "eventregistry"
+  connector: string; // provider id: rss, eventregistry, federalregister, hackernews, arxiv, sec, guardian, newsapi, gnews, newsdata
   sourceType: SourceType;
   reliability: number; // 0..1 prior for the publisher/source
   location?: GeoPoint | null;
@@ -46,13 +46,14 @@ export class ConnectorError extends Error {
 /** A configured source: one RSS feed or one Event Registry query-set. */
 export interface SourceConnector {
   id: string;
-  kind: "rss" | "eventregistry";
+  kind: "rss" | "eventregistry" | "federalregister" | "hackernews" | "arxiv" | "sec" | "guardian" | "newsapi" | "gnews" | "newsdata";
   name: string;
   url?: string;
   category?: string;
   /** Returns a reason string if the connector cannot run (e.g. missing API key). */
   unavailable?: () => string | null;
-  /** Rate-limited providers set a minimum gap between runs across jobs. */
+  /** Quota guard: minimum time between runs of this provider across jobs (free API tiers have small daily quotas). */
+  minIntervalMs?: number;
   fetch: (ctx: FetchContext) => Promise<FetchResult>;
 }
 

@@ -87,6 +87,10 @@ export async function analyzeEvent(eventId: string): Promise<AnalysisOutcome> {
       });
     }
     let analysis = base(sig, ctx, arts, lead, conf, effects, recs, lim, "analysed");
+    // Weak connection + weak evidence (only "informs/review" effects, no primary source, a single publisher) is discovery, not a
+    // NexusFlow development. This keeps a stream of preprints or single-source posts out of For You's Emerging list.
+    const weak = effects.every((e) => e.effect === "informs" || e.effect === "review") && !arts.some(isPrimary) && pubs.size < 2;
+    if (weak && analysis.relevance !== "direct") analysis.discoveryOnly = true;
     // Optional LLM refinement: verifies relationships and rewrites prose. Falls back silently-but-visibly to rules.
     const refined = await refineWithLLM(analysis, arts).catch((e) => ({ error: String(e) }));
     if ("analysis" in refined) analysis = refined.analysis;

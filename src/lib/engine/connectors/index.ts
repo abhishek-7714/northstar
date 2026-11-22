@@ -3,6 +3,8 @@ import baseConfig from "../sources.config.json";
 import { db, nowIso } from "../db";
 import { eventRegistryConnector } from "./eventregistry";
 import { rssConnector, type RssFeedConfig } from "./rss";
+import { arxivConnector, federalRegisterConnector, hackerNewsConnector, secConnector } from "./openapis";
+import { gnewsConnector, guardianConnector, newsApiConnector, newsDataConnector } from "./newsapis";
 import type { SourceConnector } from "./types";
 
 // NORTHSTAR_SOURCES_FILE lets tests and deployments point the engine at a different source list without code changes.
@@ -10,9 +12,22 @@ const config: typeof baseConfig = process.env.NORTHSTAR_SOURCES_FILE ? JSON.pars
 
 export const RSS_FEEDS = config.rss as unknown as RssFeedConfig[];
 
+type Section = { enabled?: boolean } & Record<string, unknown>;
+const sections = config as unknown as Record<string, Section | undefined>;
+/** Optional sections: a provider is built only if it is present and enabled in the config. */
+const on = (k: string) => sections[k]?.enabled !== false && !!sections[k];
+
 export function buildConnectors(): SourceConnector[] {
   const list: SourceConnector[] = [];
   list.push(eventRegistryConnector(config.eventRegistry));
+  if (on("federalRegister")) list.push(federalRegisterConnector(sections.federalRegister as never));
+  if (on("hackerNews")) list.push(hackerNewsConnector(sections.hackerNews as never));
+  if (on("arxiv")) list.push(arxivConnector(sections.arxiv as never));
+  if (on("sec")) list.push(secConnector(sections.sec as never));
+  if (on("guardian")) list.push(guardianConnector(sections.guardian as never));
+  if (on("newsapi")) list.push(newsApiConnector(sections.newsapi as never));
+  if (on("gnews")) list.push(gnewsConnector(sections.gnews as never));
+  if (on("newsdata")) list.push(newsDataConnector(sections.newsdata as never));
   for (const f of RSS_FEEDS) list.push(rssConnector(f));
   return list;
 }
