@@ -19,6 +19,8 @@ export interface JobRow { id: string; trigger: string; status: "running" | "succ
 const g = globalThis as unknown as { __nsJobRunning?: string | null };
 export const STALE_MS = 75_000; // a running job must show a heartbeat within this window (beats every 20s: ~3 missed beats = dead)
 const HEARTBEAT_MS = 20_000;
+/** Wall-clock cap per provider: a slow or throttled source can delay a job by at most this much. */
+const budgetFor = (kind: string) => (kind === "gdelt" || kind === "eventregistry" ? 70_000 : 40_000); // healthy GDELT needs ~40s (7 queries, 5.5s apart)
 const emptyStats = (): JobStats => ({ phase: "queued", connectors: {}, discovered: 0, added: 0, updated: 0, duplicates: 0, seen: 0, eventsCreated: 0, eventsUpdated: 0, analysed: 0, analysisFailed: 0, filtered: 0, newNotifications: 0, failures: [] });
 
 const rowToJob = (r: Record<string, string | null>): JobRow => ({ id: r.id!, trigger: r.trigger!, status: r.status as JobRow["status"], started_at: r.started_at!, finished_at: r.finished_at, stats: r.stats_json ? JSON.parse(r.stats_json) : emptyStats(), error: r.error });
@@ -86,7 +88,12 @@ async function execute(jobId: string, trigger: string) {
     const runStart = nowIso();
     let http: number | undefined;
     try {
-      const res = await c.fetch({ cursor: row.cursor, signal: AbortSignal.timeout(c.kind === "gdelt" ? 120_000 : 40_000), log: () => undefined });
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), budgetFor(c.kind));
+      const res = await Promise.race([
+        c.fetch({ cursor: row.cursor, signal: ac.signal, log: () => undefined }),
+        new Promise<never>((_, rej) => ac.signal.addEventListener("abort", () => rej(new ConnectorError("network", `timed out after ${budgetFor(c.kind) / 1000}s (provider too slow)`)))),
+      ]).finally(() => clearTimeout(timer));
       http = res.httpStatus;
       const counts = storeArticles(res.articles);
       cp.fetched = res.articles.length; cp.added = counts.added; cp.duplicates = counts.duplicates; cp.warnings = res.warnings;

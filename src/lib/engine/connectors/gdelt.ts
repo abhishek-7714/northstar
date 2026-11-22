@@ -51,7 +51,7 @@ export function gdeltConnector(cfg: GdeltConfig, trustedDomains: Map<string, { p
         if (i > 0) await sleep(cfg.minIntervalMs);
         const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(q.q)}&mode=ArtList&format=json&maxrecords=${cfg.maxRecordsPerQuery}&sort=DateDesc&startdatetime=${gdeltTime(since)}&enddatetime=${gdeltTime(new Date())}`;
         try {
-          const data = (await withRetry(() => call(url, ctx.signal), { retries: 2, baseMs: cfg.minIntervalMs, log: ctx.log })) as { articles?: Record<string, string>[] };
+          const data = (await withRetry(() => call(url, ctx.signal), { retries: 1, baseMs: cfg.minIntervalMs, log: ctx.log })) as { articles?: Record<string, string>[] };
           ok++;
           for (const a of data.articles ?? []) {
             const published = parseDate(a.seendate);
@@ -67,10 +67,16 @@ export function gdeltConnector(cfg: GdeltConfig, trustedDomains: Map<string, { p
           }
         } catch (e) {
           warnings.push(`query ${q.id}: ${e instanceof Error ? e.message : String(e)}`);
-          if (e instanceof ConnectorError && e.kind === "rate-limit") await sleep(cfg.minIntervalMs); // be polite after a limit
+          // Circuit breaker: if GDELT is throttling or unreachable, hammering the remaining queries only prolongs the failure
+          // (and keeps the IP throttled). Stop now; the next scheduled run will try again after backoff.
+          if (ok === 0 && e instanceof ConnectorError && (e.kind === "rate-limit" || e.kind === "network" || e.kind === "auth")) {
+            warnings.push(`stopped after the first failure (${cfg.queries.length - i - 1} queries skipped)`);
+            break;
+          }
+          if (e instanceof ConnectorError && e.kind === "rate-limit") await sleep(cfg.minIntervalMs);
         }
       }
-      if (ok === 0) throw new ConnectorError("network", `All ${cfg.queries.length} GDELT queries failed. ${warnings[0] ?? ""}`);
+      if (ok === 0) throw new ConnectorError("network", `GDELT unavailable: ${warnings[0] ?? "no response"}`);
       return { articles, nextCursor: new Date(Math.max(newest, since.getTime())).toISOString(), warnings };
     },
   };
