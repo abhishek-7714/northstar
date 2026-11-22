@@ -77,6 +77,36 @@ export const COUNTRY_TABLE: C[] = [
   [["New Zealand"], "Wellington", "New Zealand", -41.29, 174.78, ["nz"]],
 ];
 
+// Companies and bodies whose headquarters is a fair proxy for where the story is "about" when no place is named.
+// Matched on whole words; fictional NexusFlow rivals are deliberately absent (no real location).
+const ENTITIES: [names: string[], country: string][] = [
+  [["Anthropic", "OpenAI", "xAI", "Google", "Alphabet", "DeepMind", "Microsoft", "Meta", "Nvidia", "Amazon", "AWS", "Apple", "Tesla", "Salesforce", "Zendesk", "Intercom", "ServiceNow", "Oracle", "IBM", "Intel", "AMD", "Databricks", "Snowflake", "Perplexity", "Thinking Machines", "Scale AI", "Hugging Face", "Cohere", "Stripe", "Uber", "Netflix", "Palantir", "Coinbase", "Goldman Sachs", "JPMorgan", "Morgan Stanley", "SEC", "FTC", "Fed", "Federal Reserve", "Pentagon"], "United States of America"],
+  [["Mistral", "Airbus", "LVMH"], "France"],
+  [["DeepSeek", "Alibaba", "Moonshot", "Kimi", "Baidu", "Tencent", "ByteDance", "Huawei", "Zhipu", "MiniMax", "Qwen", "Xiaomi"], "China"],
+  [["Samsung", "Naver", "Kakao", "SK Hynix"], "South Korea"],
+  [["Sony", "SoftBank", "Toyota", "Rakuten"], "Japan"],
+  [["Infosys", "TCS", "Tata", "Wipro", "Reliance", "Flipkart", "Zoho", "Paytm", "Zomato", "Swiggy", "Ola", "Freshworks", "Sarvam", "Krutrim", "HDFC", "ICICI"], "India"],
+  [["SAP", "Siemens", "BMW", "Deutsche Bank", "Aleph Alpha"], "Germany"],
+  [["ASML"], "Netherlands"],
+  [["Spotify", "Klarna", "Ericsson"], "Sweden"],
+  [["DeepL"], "Germany"],
+  [["Shopify"], "Canada"],
+  [["Grab", "Sea Limited"], "Singapore"],
+  [["TSMC", "Foxconn"], "Taiwan"],
+  [["Barclays", "HSBC", "Arm", "Revolut", "Wise", "Isomorphic"], "United Kingdom"],
+];
+export const ENTITY_PLACES = ENTITIES.map(([names, country]) => ({
+  re: new RegExp(`\\b(${names.map((n) => n.replace(/[.]/g, "\\.")).join("|")})\\b`),
+  country,
+}));
+/** Earliest-named company's home country, as a location the UI labels "company headquarters". */
+export function entityLocation(text: string): GeoPoint | null {
+  let best: { idx: number; country: string } | null = null;
+  for (const e of ENTITY_PLACES) { const m = e.re.exec(text); if (m && (best === null || m.index < best.idx)) best = { idx: m.index, country: e.country }; }
+  const row = best && BY_COUNTRY.get(best.country);
+  return row ? g(row, "entity") : null;
+}
+
 const g = (c: C, basis: GeoPoint["basis"]): GeoPoint => ({ place: c[1], country: c[2], lat: c[3], lng: c[4], basis });
 export const US_CAPITAL = COUNTRY_TABLE[0];
 const BY_COUNTRY = new Map(COUNTRY_TABLE.map((c) => [c[2], c]));

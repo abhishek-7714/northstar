@@ -17,7 +17,7 @@ export interface GeoPoint {
   country: string; // ISO-ish display name matching world-atlas country names
   lat: number;
   lng: number;
-  basis?: "text" | "institution" | "source"; // how the location was determined
+  basis?: "text" | "entity" | "institution" | "source"; // text: a place named in coverage; entity: HQ of the company the story is about; institution: the publisher's own location; source: publisher's home country (approximate)
 }
 
 /** A raw article as ingested. Seeded articles are illustrative, not real publications. */

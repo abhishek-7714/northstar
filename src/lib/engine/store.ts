@@ -3,7 +3,7 @@ import type { RawArticle } from "./connectors/types";
 import { articleId, canonicalUrl, cleanSummary, contentHash, extractEntities, extractLocation, headlineKey, sha1, stripHtml, topicTags } from "./normalize";
 import { jaccard, tokens } from "../pipeline/ingest";
 import type { Article, GeoPoint } from "../types";
-import { sourceLocation } from "./geo";
+import { entityLocation, sourceLocation } from "./geo";
 
 export interface IngestCounts { discovered: number; added: number; updated: number; duplicates: number; seen: number }
 
@@ -31,7 +31,7 @@ export function storeArticles(raw: RawArticle[]): IngestCounts {
       const headline = stripHtml(a.title);
       const summary = cleanSummary(a.summary);
       const text = `${headline}. ${summary}`;
-      const location: GeoPoint = extractLocation(text) ?? a.location ?? sourceLocation(a.url, a.publisher, a.connector);
+      const location: GeoPoint = extractLocation(text) ?? entityLocation(text) ?? a.location ?? sourceLocation(a.url, a.publisher, a.connector);
       const hash = contentHash(headline, summary);
       const hkey = headlineKey(headline);
       const locJson = location ? JSON.stringify(location) : null;
@@ -188,26 +188,27 @@ export function refreshEventAggregates(eventId: string, _isNew = false) {
   const pubs = new Set(rows.map((r) => r.publisher));
   // Location: a place named in text, else an institution's own location, else the publisher's home country (approximate).
   const locs = rows.map((r) => (r.location_json ? (JSON.parse(r.location_json) as GeoPoint) : null)).filter(Boolean) as GeoPoint[];
-  const loc = locs.find((l) => l.basis === "text") ?? locs.find((l) => l.basis === "institution") ?? locs.find((l) => l.basis === "source") ?? null;
+  const loc = locs.find((l) => l.basis === "text") ?? locs.find((l) => l.basis === "entity") ?? locs.find((l) => l.basis === "institution") ?? locs.find((l) => l.basis === "source") ?? null;
   d.prepare("UPDATE events SET headline=?, description=?, first_reported_at=?, latest_at=?, updated_at=?, article_count=?, publisher_count=?, location_json=?, analysis_status=CASE WHEN analysis_status='filtered' THEN 'pending' ELSE analysis_status END WHERE id=?")
     .run(lead.headline, lead.summary ?? lead.headline, new Date(Math.min(...times)).toISOString(), new Date(Math.max(...times)).toISOString(), nowIso(), rows.length, pubs.size, loc ? JSON.stringify(loc) : null, eventId);
 }
 
-const LOC_RANK: Record<string, number> = { text: 3, institution: 2, source: 1 };
+const LOC_RANK: Record<string, number> = { text: 4, entity: 3, institution: 2, source: 1 };
 
-/** One-off, idempotent: give every article and event that has no location the closest defensible one. Only touches null locations. */
+/** Idempotent: give every article and event with no location, or only an approximate publisher-country one, the best location now available. */
 export function backfillLocations(): { articles: number; events: number } {
   const d = db();
-  const arts = d.prepare("SELECT id, headline, summary, canonical_url, original_url, publisher, connector FROM articles WHERE location_json IS NULL").all() as { id: string; headline: string; summary: string | null; canonical_url: string; original_url: string | null; publisher: string; connector: string }[];
+  const arts = d.prepare("SELECT id, headline, summary, canonical_url, original_url, publisher, connector FROM articles WHERE location_json IS NULL OR json_extract(location_json, '$.basis') = 'source'").all() as { id: string; headline: string; summary: string | null; canonical_url: string; original_url: string | null; publisher: string; connector: string }[];
   const setA = d.prepare("UPDATE articles SET location_json=? WHERE id=?");
-  const evs = d.prepare("SELECT id FROM events WHERE location_json IS NULL").all() as { id: string }[];
+  const evs = d.prepare("SELECT id FROM events WHERE location_json IS NULL OR json_extract(location_json, '$.basis') = 'source'").all() as { id: string }[];
   const members = d.prepare("SELECT location_json FROM articles WHERE event_id=? AND dup_of IS NULL AND location_json IS NOT NULL");
   const setE = d.prepare("UPDATE events SET location_json=? WHERE id=?");
   let articles = 0, events = 0;
   d.transaction(() => {
     for (const a of arts) {
-      const loc = extractLocation(`${a.headline}. ${a.summary ?? ""}`) ?? sourceLocation(a.original_url ?? a.canonical_url, a.publisher, a.connector);
-      setA.run(JSON.stringify(loc), a.id); articles++;
+      const t = `${a.headline}. ${a.summary ?? ""}`;
+      const loc = extractLocation(t) ?? entityLocation(t) ?? sourceLocation(a.original_url ?? a.canonical_url, a.publisher, a.connector);
+      setA.run(JSON.stringify(loc), a.id); articles++; // a row already labelled "source" can only be replaced by an equal-or-better tier
     }
     for (const e of evs) {
       const locs = (members.all(e.id) as { location_json: string }[]).map((r) => JSON.parse(r.location_json) as GeoPoint);
