@@ -4,11 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, Building2, ChevronDown, Compass, Globe2, Newspaper, Settings, Sparkles, ListChecks } from "lucide-react";
+import { Bell, Building2, PlayCircle, ChevronDown, Compass, Globe2, Newspaper, Settings, Sparkles, ListChecks } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ROLES, ROLE_BY_ID } from "@/lib/seed/company";
 import { useNS } from "./Providers";
 import { cx } from "./ui";
+import Tour, { TOUR_EVENT } from "./Tour";
 
 const NAV = [
   { href: "/", label: "For You", icon: Sparkles },
@@ -69,6 +70,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <span className="rounded-full bg-lavender px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#4a43b8]">Fictional demo company</span>
         </div>
         <div className="relative flex items-center gap-2">
+          <button onClick={() => window.dispatchEvent(new CustomEvent(TOUR_EVENT, { detail: 0 }))} className="ns-glass hidden items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold text-deep hover:text-cobalt sm:flex" aria-label="Take the guided tour"><PlayCircle size={15} />Tour</button>
           <div role="radiogroup" aria-label="Data source" className="ns-glass hidden items-center rounded-full p-0.5 text-xs font-semibold sm:flex">
             {([["live", "Live"], ["demo", "Demo data"]] as const).map(([k, l]) => (
               <button key={k} role="radio" aria-checked={state.dataMode === k} onClick={() => dispatch({ type: "setMode", mode: k })} className={cx("rounded-full px-3 py-1.5 transition-colors", state.dataMode === k ? (k === "live" ? "bg-positive text-white" : "bg-[#7a6df0] text-white") : "text-muted hover:text-ink")}>{l}</button>
@@ -127,6 +129,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           );
         })}
       </nav>
+      <Tour />
     </div>
   );
 }

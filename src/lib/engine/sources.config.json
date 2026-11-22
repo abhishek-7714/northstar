@@ -212,6 +212,38 @@
       }
     ]
   },
+  "googleNews": {
+    "enabled": true,
+    "minIntervalMin": 20,
+    "when": "2d",
+    "maxPerQuery": 40,
+    "queries": [
+      {
+        "id": "llm-pricing",
+        "q": "OpenAI OR Anthropic pricing"
+      },
+      {
+        "id": "cx-competitors",
+        "q": "Zentrik OR Agentforce OR Zendesk OR Intercom"
+      },
+      {
+        "id": "eu-ai-act",
+        "q": "\"AI Act\" guidelines"
+      },
+      {
+        "id": "bank-ai",
+        "q": "banks \"AI\" vendor regulation"
+      },
+      {
+        "id": "rupee",
+        "q": "rupee dollar"
+      },
+      {
+        "id": "open-weight",
+        "q": "open-weight model release"
+      }
+    ]
+  },
   "rss": [
     {
       "id": "openai-news",

@@ -46,7 +46,7 @@ export class ConnectorError extends Error {
 /** A configured source: one RSS feed or one Event Registry query-set. */
 export interface SourceConnector {
   id: string;
-  kind: "rss" | "eventregistry" | "federalregister" | "hackernews" | "arxiv" | "sec" | "guardian" | "newsapi" | "gnews" | "newsdata";
+  kind: "rss" | "eventregistry" | "federalregister" | "hackernews" | "arxiv" | "sec" | "guardian" | "newsapi" | "gnews" | "newsdata" | "googlenews";
   name: string;
   url?: string;
   category?: string;

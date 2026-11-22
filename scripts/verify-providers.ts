@@ -6,6 +6,7 @@
 import { guardianConnector, gnewsConnector, newsApiConnector, newsDataConnector } from "../src/lib/engine/connectors/newsapis";
 import { arxivConnector, federalRegisterConnector, hackerNewsConnector, secConnector } from "../src/lib/engine/connectors/openapis";
 import { ConnectorError } from "../src/lib/engine/connectors/types";
+import { googleNewsConnector } from "../src/lib/engine/connectors/googlenews";
 
 const results: [boolean, string, string][] = [];
 const check = (ok: boolean, name: string, detail = "") => { results.push([ok, name, detail]); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  — " + detail : ""}`); };
@@ -76,6 +77,20 @@ const q = [{ id: "a", q: "openai" }, { id: "b", q: "pricing" }];
   check(r.articles.length === 1 && r.articles[0].url === "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000100/crm-8k.htm" && r.articles[0].title.startsWith("Salesforce files Form 8-K (items 2.02,9.01)"), "SEC: builds the filing URL and a factual headline; skips old filings", r.articles[0]?.title);
   delete process.env.SEC_USER_AGENT;
   check(!!secConnector({ companies: [] }).unavailable?.(), "SEC: reports 'needs credentials' without SEC_USER_AGENT");
+
+  // ---- Google News RSS ----
+  const rfc = new Date(Date.now() - 3600_000).toUTCString();
+  const gx = `<?xml version="1.0"?><rss version="2.0"><channel><item><title>OpenAI cuts API prices by 55% - TechCrunch</title><link>https://news.google.com/rss/articles/CBMiOPAQUE?oc=5</link><pubDate>${rfc}</pubDate><source url="https://techcrunch.com">TechCrunch</source></item><item><title>Unrelated story - Some Blog</title><link>https://example.com/not-google</link><pubDate>${rfc}</pubDate><source url="https://someblog.example">Some Blog</source></item></channel></rss>`;
+  handler = () => ({ status: 200, text: true, body: gx });
+  const trusted = new Map([["techcrunch.com", { publisher: "TechCrunch", sourceType: "news" as const, reliability: 0.75 }]]);
+  r = await googleNewsConnector({ queries: [q[0]] }, trusted).fetch(ctx());
+  check(r.articles.length === 1, "Google News: only genuine news.google.com items are accepted");
+  check(r.articles[0]?.title === "OpenAI cuts API prices by 55%" && r.articles[0].publisher === "TechCrunch", "Google News: strips the ' - Publisher' suffix; publisher comes from the <source> element", r.articles[0]?.title);
+  check((r.articles[0]?.raw as { via?: string; redirectLink?: boolean })?.via === "Google News" && (r.articles[0]?.raw as { redirectLink?: boolean })?.redirectLink === true, "Google News: every article is flagged as a redirect link via Google News (provenance honesty)");
+  check(r.articles[0]?.url.startsWith("https://news.google.com/rss/articles/") && r.articles[0].reliability <= 0.7, "Google News: the opaque link is kept as-is (never fabricated into a publisher URL); reliability capped");
+  handler = () => ({ status: 200, text: true, body: gx.replace(new RegExp(rfc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "Mon, 01 Jan 2024 00:00:00 GMT") });
+  r = await googleNewsConnector({ queries: [q[0]] }, trusted).fetch(ctx());
+  check(r.articles.length === 0, "Google News: items older than the cursor are skipped");
 
   // ---- error taxonomy and fail-fast ----
   for (const [status, kind] of [[401, "auth"], [403, "auth"], [429, "rate-limit"]] as const) {

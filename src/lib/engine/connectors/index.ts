@@ -4,6 +4,7 @@ import { db, nowIso } from "../db";
 import { eventRegistryConnector } from "./eventregistry";
 import { rssConnector, type RssFeedConfig } from "./rss";
 import { arxivConnector, federalRegisterConnector, hackerNewsConnector, secConnector } from "./openapis";
+import { googleNewsConnector, type TrustedPublishers } from "./googlenews";
 import { gnewsConnector, guardianConnector, newsApiConnector, newsDataConnector } from "./newsapis";
 import type { SourceConnector } from "./types";
 
@@ -11,6 +12,13 @@ import type { SourceConnector } from "./types";
 const config: typeof baseConfig = process.env.NORTHSTAR_SOURCES_FILE ? JSON.parse(fs.readFileSync(process.env.NORTHSTAR_SOURCES_FILE, "utf8")) : baseConfig;
 
 export const RSS_FEEDS = config.rss as unknown as RssFeedConfig[];
+
+/** Publishers we already vet through direct feeds, so aggregator-discovered items from them inherit the right type. */
+function trustedPublishers(): TrustedPublishers {
+  const m: TrustedPublishers = new Map();
+  for (const f of RSS_FEEDS) { try { m.set(new URL(f.url).hostname.replace(/^www\./, "").split(".").slice(-2).join("."), { publisher: f.publisher, sourceType: f.sourceType, reliability: f.reliability }); } catch { /* ignore */ } }
+  return m;
+}
 
 type Section = { enabled?: boolean } & Record<string, unknown>;
 const sections = config as unknown as Record<string, Section | undefined>;
@@ -24,6 +32,7 @@ export function buildConnectors(): SourceConnector[] {
   if (on("hackerNews")) list.push(hackerNewsConnector(sections.hackerNews as never));
   if (on("arxiv")) list.push(arxivConnector(sections.arxiv as never));
   if (on("sec")) list.push(secConnector(sections.sec as never));
+  if (on("googleNews")) list.push(googleNewsConnector(sections.googleNews as never, trustedPublishers()));
   if (on("guardian")) list.push(guardianConnector(sections.guardian as never));
   if (on("newsapi")) list.push(newsApiConnector(sections.newsapi as never));
   if (on("gnews")) list.push(gnewsConnector(sections.gnews as never));

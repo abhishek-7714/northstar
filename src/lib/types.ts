@@ -41,6 +41,8 @@ export interface Article {
   firstDiscoveredAt?: string;
   fullTextAvailable?: boolean;
   connector?: string;
+  /** set when the link is a redirect through an aggregator (e.g. "Google News") rather than the publisher's own URL */
+  via?: string;
 }
 
 export type Category =

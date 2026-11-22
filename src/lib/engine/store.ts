@@ -199,6 +199,6 @@ export function articlesForEvent(eventId: string): Article[] {
     sourceType: r.source_type as Article["sourceType"], publishedAt: String(r.published_at), url: String(r.original_url), canonicalUrl: String(r.canonical_url),
     illustrative: false, location: r.location_json ? (JSON.parse(String(r.location_json)) as GeoPoint) : (null as unknown as GeoPoint),
     entities: JSON.parse(String(r.entities_json ?? "[]")), topics: JSON.parse(String(r.tags_json ?? "[]")), author: r.author ? String(r.author) : undefined,
-    language: r.language ? String(r.language) : undefined, firstDiscoveredAt: String(r.first_seen_at), fullTextAvailable: false, connector: String(r.connector),
+    language: r.language ? String(r.language) : undefined, via: (() => { try { return (JSON.parse(String(r.raw_json ?? "null")) as { via?: string } | null)?.via; } catch { return undefined; } })(), firstDiscoveredAt: String(r.first_seen_at), fullTextAvailable: false, connector: String(r.connector),
   }));
 }

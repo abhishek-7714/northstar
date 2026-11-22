@@ -84,7 +84,7 @@ export default function Story() {
           <ul className="mt-1 divide-y divide-line">
             {shownSources.map((x) => (
               <li key={x.id} className="flex items-start justify-between gap-4 py-2.5">
-                <div className="min-w-0"><div className="text-[14px] font-semibold leading-snug">{x.headline}</div><div className="mt-0.5 text-xs text-muted">{x.publisher} · {x.sourceType} · {fmtDate(x.publishedAt)} · {timeAgo(x.publishedAt, e.origin)}</div></div>
+                <div className="min-w-0"><div className="text-[14px] font-semibold leading-snug">{x.headline}</div><div className="mt-0.5 text-xs text-muted">{x.publisher} · {x.sourceType} · {fmtDate(x.publishedAt)} · {timeAgo(x.publishedAt, e.origin)}{x.via && <span className="ml-1 rounded bg-[#f1f5fb] px-1.5 py-0.5 font-semibold" title="This link opens the story through Google News, which redirects to the publisher">via {x.via} (redirect link)</span>}</div></div>
                 <a href={x.url} target="_blank" rel="noreferrer" aria-label={`Open original at ${x.publisher}`} className="shrink-0 rounded-full p-2 text-cobalt hover:bg-soft"><ExternalLink size={15} /></a>
               </li>
             ))}

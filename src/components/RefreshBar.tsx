@@ -22,7 +22,7 @@ export default function RefreshBar() {
   const done = conns.filter((c) => !["pending", "running"].includes(c.status)).length;
 
   return (
-    <div>
+    <div data-tour="refresh">
       <PipelineHealth open={healthOpen} onClose={() => setHealthOpen(false)} />
       <div className="flex flex-wrap items-center gap-3">
         <div className="text-right text-[12.5px] leading-snug text-muted">
