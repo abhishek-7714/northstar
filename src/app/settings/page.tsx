@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { AlertTriangle, Check, CheckCircle2, Lock, RotateCw, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, ExternalLink, Lock, RotateCw, ShieldCheck } from "lucide-react";
 import { useNS } from "@/components/Providers";
 import { Badge, Button, Card, Modal, SectionTitle, cx, fmtDate } from "@/components/ui";
 import SourceEngine from "@/components/SourceEngine";
@@ -83,7 +83,7 @@ export default function Settings() {
               {real && st !== "disconnected" && (
                 <div className="mt-3 rounded-xl bg-[#f6f9ff] p-3 text-xs leading-relaxed text-muted">
                   <div><b className="text-ink">Site:</b> {at.site} · <b className="text-ink">Last sync:</b> {new Date(at.syncedAt).toLocaleString("en-GB")}</div>
-                  {def.id === "confluence" ? <div><b className="text-ink">Spaces:</b> {at.spaces.map((s) => `${s.name} (${s.pages})`).join(", ")}</div> : <div><b className="text-ink">Project:</b> KAN, {at.epics.length} epics (KAN-1 to KAN-8)</div>}
+                  {def.id === "confluence" ? <div><b className="text-ink">Spaces:</b> {at.spaces.map((s, i) => <span key={s.key}>{i > 0 && ", "}<a href={`https://${at.site}/wiki/spaces/${s.key}/overview`} target="_blank" rel="noreferrer" className="font-semibold text-cobalt hover:underline">{s.name}</a> ({s.pages})</span>)}</div> : <div><b className="text-ink">Project:</b> KAN, {at.epics.length} epics (KAN-1 to KAN-8)</div>}
                   <div className="mt-1">{at.mode === "live" ? "Read live through the server-side connector." : "Real data captured from this site through the Atlassian connector. Live REST mode switches on when server credentials are configured (see .env.example)."}</div>
                   {at.error && <div className="mt-1 font-semibold text-[#9a6410]">Live sync failed ({at.error}); showing the snapshot.</div>}
                 </div>
@@ -103,6 +103,7 @@ export default function Settings() {
               <div className="mt-4 flex gap-2">
                 {st === "disconnected" ? <Button size="sm" onClick={() => (real ? dispatch({ type: "integration", id: def.id, state: "connected" }) : setConnect(def))}>Connect</Button> : (
                   <>
+                    {real && <a href={def.id === "confluence" ? `https://${at.site}/wiki/home` : `https://${at.site}/browse/KAN`} target="_blank" rel="noreferrer" title="Opens the real Atlassian workspace; sign-in and access required" className="inline-flex items-center gap-1.5 rounded-[10px] border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink hover:border-[#c9d8f1] hover:bg-soft">Open in {def.name} <ExternalLink size={12} /></a>}
                     {real && <Button size="sm" variant="secondary" onClick={() => toast(at.mode === "live" ? "Re-synced from Atlassian" : "Snapshot re-read. Add credentials for live sync")}><RotateCw size={13} />Sync now</Button>}
                     <Button size="sm" variant="danger" onClick={() => { dispatch({ type: "integration", id: def.id, state: "disconnected" }); toast(`${def.name} disconnected. Access revoked in Northstar`); }}>Disconnect</Button>
                   </>

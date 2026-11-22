@@ -59,7 +59,7 @@ function buildSteps(storyId: string | null): Step[] {
       "The company profile, the assumptions it watches (with exact source passages and owners), Jira projects and Confluence documents.",
     ] },
     { id: "finish", group: "Done", place: "center", path: "/", title: "That's the core", body: [
-      "Also: Actions (proposals and audit log), Alerts (critical vs emerging, briefing preview), and Settings (integrations, permissions, source health).",
+      "Also: Actions (proposals and audit log), Alerts (critical vs emerging, briefing preview), and Settings (integrations, permissions, source health). Company and Settings link to the real Confluence and Jira (access required).",
       "Honesty labels to look for: “Demo data”, “Low confidence”, “Needs credentials”, “synced snapshot”.",
     ], tip: "Replay anytime with the Tour button." },
   );

@@ -169,11 +169,21 @@ function Documents() {
 }
 
 export default function Company() {
+  const { data } = useNS();
+  const base = `https://${data.atlassian.site}`;
   const [tab, setTab] = useState<(typeof TABS)[number]>("Profile");
   useEffect(() => { if (location.hash.startsWith("#A-")) { setTab("Assumptions"); setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "center" }), 300); } }, []);
   return (
     <div>
-      <SectionTitle eyebrow="Company intelligence" title="What Northstar knows about NexusFlow" sub="An editable model built from public research and your connected Confluence and Jira. Source facts, AI assessments and human decisions are kept separate." />
+      <SectionTitle eyebrow="Company intelligence" title="What Northstar knows about NexusFlow" sub="An editable model built from public research and your connected Confluence and Jira. Source facts, AI assessments and human decisions are kept separate." right={
+        <div className="text-right">
+          <div className="flex items-center justify-end gap-2">
+            <a href={`${base}/wiki/home`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-line bg-white px-3.5 text-sm font-semibold text-ink hover:border-[#c9d8f1] hover:bg-soft">Open Confluence <ExternalLink size={13} /></a>
+            <a href={`${base}/browse/KAN`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-line bg-white px-3.5 text-sm font-semibold text-ink hover:border-[#c9d8f1] hover:bg-soft">Open Jira <ExternalLink size={13} /></a>
+          </div>
+          <p className="mt-1.5 text-[11.5px] text-muted">The real NexusFlow workspace. Sign-in and access required.</p>
+        </div>
+      } />
       <div role="tablist" className="mb-6 inline-flex rounded-full border border-line bg-white/80 p-1">
         {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cx("rounded-full px-4 py-2 text-sm font-semibold transition-colors", tab === t ? "bg-cobalt text-white shadow" : "text-muted hover:text-ink")}>{t}</button>)}
       </div>
