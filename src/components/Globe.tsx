@@ -27,45 +27,6 @@ interface Props {
 
 const IMPACT_COLOR: Record<Impact, number> = { critical: 0xd95766, high: 0xe5a23b, medium: 0x3567f6, low: 0x8aa0c8 };
 const IMPACT_SIZE: Record<Impact, number> = { critical: 0.038, high: 0.031, medium: 0.025, low: 0.019 };
-const REGION_CENTER: Record<string, [number, number]> = {
-  "North America": [40, -100], Europe: [50, 12], India: [21, 78], "Asia Pacific": [8, 115], "Latin America": [-15, -60],
-};
-
-const MARKER_GAP = 0.12; // minimum distance between marker centres on the unit sphere
-
-/**
- * Stories concentrated in one place would stack into an unreadable blob. The most material event keeps the true location; the
- * others are placed on a sunflower spiral around it until they clear every marker already placed (a thin line links each back
- * to the real place, so the layout never misleads). Deterministic: same events, same layout.
- */
-function layoutMarkers(events: NewsEvent[], countryAt: (lat: number, lng: number) => number) {
-  const out = new Map<string, { pos: THREE.Vector3; anchor: THREE.Vector3 }>();
-  const placed: THREE.Vector3[] = [];
-  const order = events.filter((e) => e.location).sort((a, b) => b.materiality - a.materiality || a.id.localeCompare(b.id));
-  for (const e of order) {
-    const anchor = latLng(e.location!.lat, e.location!.lng, 1).normalize();
-    const east = new THREE.Vector3(0, 1, 0).cross(anchor);
-    if (east.lengthSq() < 1e-6) east.set(1, 0, 0);
-    east.normalize();
-    const north = anchor.clone().cross(east).normalize();
-    const home = (() => { const { lat, lng } = toLatLng(anchor); return countryAt(lat, lng); })();
-    let pos: THREE.Vector3 | null = null;
-    // Markers stay on land: first inside the event's own country, then on any neighbouring land. Never in the ocean.
-    for (const tier of [0, 1]) {
-      for (let k = 0; k < 160 && !pos; k++) {
-        const r = MARKER_GAP * 0.9 * Math.sqrt(k), th = k * 2.39996;
-        const cand = k === 0 ? anchor : anchor.clone().addScaledVector(east, Math.cos(th) * r).addScaledVector(north, Math.sin(th) * r).normalize();
-        if (k > 0) { const { lat, lng } = toLatLng(cand); const id = countryAt(lat, lng); if (tier === 0 ? !(home > 0 && id === home) : id <= 0) continue; }
-        if (placed.every((q) => q.distanceTo(cand) >= MARKER_GAP)) pos = cand;
-      }
-      if (pos) break;
-    }
-    pos ??= anchor;
-    placed.push(pos);
-    out.set(e.id, { pos, anchor });
-  }
-  return out;
-}
 
 export const latLng = (lat: number, lng: number, r = 1) => {
   const phi = ((90 - lat) * Math.PI) / 180;
@@ -130,7 +91,7 @@ function buildIdMap(w: number, h: number) {
 
 const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const mount = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [hover, setHover] = useState<{ id: string; n?: number; x: number; y: number } | null>(null);
   const api = useRef<GlobeHandle>({ flyTo: () => {}, reset: () => {}, zoom: () => {} });
   const propsRef = useRef(props);
   propsRef.current = props;
@@ -247,59 +208,97 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const markerById = new Map<string, THREE.Group>();
     const disposables: { dispose: () => void }[] = [hexGeo, hexMat];
 
-    let layout = new Map<string, { pos: THREE.Vector3; anchor: THREE.Vector3 }>();
+    // Markers. Nearby events collapse into one bubble (the Snap Map / Google Maps pattern): size = coverage volume,
+    // colour = strongest impact, glow = average materiality, number = events. Zooming in splits bubbles apart, and a selected
+    // event always stands alone, so every story stays reachable without anything overlapping.
+    const RADII = [0.2, 0.11, 0.06, 0.03]; // cluster radius (unit sphere) by zoom level, far to near
+    const bucketOf = (d: number) => (d >= 2.6 ? 0 : d >= 2.0 ? 1 : d >= 1.75 ? 2 : 3);
+    let curBucket = bucketOf(camera.position.length());
+    const IMPACT_ORDER = ["low", "medium", "high", "critical"];
+    const countTexture = (n: number) => {
+      const c = document.createElement("canvas"); c.width = c.height = 128;
+      const x = c.getContext("2d")!; x.fillStyle = "#fff"; x.font = "700 80px Manrope, system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), 64, 70);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    };
+    const clusterEvents = (events: NewsEvent[], selectedId: string | null, radius: number) => {
+      const pool = events.filter((e) => e.location && e.id !== selectedId).sort((a, b) => b.materiality - a.materiality || a.id.localeCompare(b.id));
+      const anchors = new Map(pool.map((e) => [e.id, latLng(e.location!.lat, e.location!.lng, 1).normalize()]));
+      const used = new Set<string>();
+      const out: { members: NewsEvent[]; pos: THREE.Vector3 }[] = [];
+      for (const seed of pool) {
+        if (used.has(seed.id)) continue;
+        const sa = anchors.get(seed.id)!;
+        const members = pool.filter((e) => !used.has(e.id) && anchors.get(e.id)!.distanceTo(sa) <= radius);
+        members.forEach((m) => used.add(m.id));
+        const centre = members.reduce((acc, m) => acc.addScaledVector(anchors.get(m.id)!, m.materiality + 10), new THREE.Vector3()).normalize();
+        out.push({ members, pos: members.length === 1 ? sa : centre });
+      }
+      const sel = events.find((e) => e.id === selectedId && e.location);
+      if (sel) out.push({ members: [sel], pos: latLng(sel.location!.lat, sel.location!.lng, 1).normalize() });
+      return out;
+    };
 
     const updateMarkers = () => {
-      markerGroup.children.slice().forEach((c) => markerGroup.remove(c));
+      markerGroup.children.slice().forEach((c) => {
+        markerGroup.remove(c);
+        c.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); const mat = m.material as (THREE.Material & { map?: THREE.Texture | null }) | undefined; mat?.map?.dispose(); mat?.dispose(); });
+      });
       hitTargets.length = 0; pulses.length = 0; markerById.clear();
       const { events, selectedId, now } = propsRef.current;
-      layout = layoutMarkers(events, countryAt);
-      for (const e of events) {
-        if (!e.location) continue;
+      for (const cl of clusterEvents(events, selectedId, RADII[curBucket])) {
         const g = new THREE.Group();
-        const lay = layout.get(e.id)!;
-        const n = lay.pos;
-        if (lay.pos.distanceTo(lay.anchor) > 1e-4) {
-          // Displaced marker: a small dot at the true place and a faint line to the marker, so the layout never misleads.
-          const pts = Array.from({ length: 9 }, (_, i) => lay.anchor.clone().lerp(lay.pos, i / 8).normalize().multiplyScalar(1.0042));
-          const lineM = new THREE.LineBasicMaterial({ color: 0x3567f6, transparent: true, opacity: 0.6, depthWrite: false });
-          const lineG = new THREE.BufferGeometry().setFromPoints(pts);
-          markerGroup.add(new THREE.Line(lineG, lineM));
-          const dot = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 10, 10), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: 0.7 }));
-          dot.position.copy(lay.anchor.clone().multiplyScalar(1.0045));
-          markerGroup.add(dot);
-          disposables.push(lineM, lineG, dot.geometry, dot.material as THREE.Material);
-        }
-        g.position.copy(n.clone().multiplyScalar(1.004));
-        g.lookAt(n.clone().multiplyScalar(2));
-        const filtered = e.feed === "filtered";
-        const col = filtered ? 0xc3cddd : IMPACT_COLOR[e.impact];
-        const rec = Math.max(0, 1 - (+new Date(now) - +new Date(e.lastUpdated)) / (72 * 3600_000));
-        const sel = selectedId === e.id;
+        g.position.copy(cl.pos.clone().multiplyScalar(1.004));
+        g.lookAt(cl.pos.clone().multiplyScalar(2));
+        if (cl.members.length === 1) {
+          const e = cl.members[0];
+    const filtered = e.feed === "filtered";
+    const col = filtered ? 0xc3cddd : IMPACT_COLOR[e.impact];
+    const rec = Math.max(0, 1 - (+new Date(now) - +new Date(e.lastUpdated)) / (72 * 3600_000));
+    const sel = selectedId === e.id;
 
-        const ringR = Math.min(0.085, 0.045 + 0.011 * Math.sqrt(e.articleCount));
-        const ring = new THREE.Mesh(new THREE.RingGeometry(ringR, ringR + 0.0045, 48), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: filtered ? 0.25 : 0.5, side: THREE.DoubleSide, depthWrite: false }));
-        g.add(ring);
-        const stemH = 0.045;
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, stemH, 6), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8 }));
-        stem.rotation.x = Math.PI / 2; stem.position.z = stemH / 2;
-        g.add(stem);
-        const core = new THREE.Mesh(new THREE.SphereGeometry(IMPACT_SIZE[e.impact] * (sel ? 1.35 : 1), 20, 20), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: filtered ? 0.7 : 0.5 + 0.5 * rec }));
-        core.position.z = stemH;
-        g.add(core);
-        const halo2 = new THREE.Mesh(new THREE.SphereGeometry(IMPACT_SIZE[e.impact] * 1.9, 16, 16), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: sel ? 0.28 : 0.13, depthWrite: false }));
-        halo2.position.z = stemH;
-        g.add(halo2);
-        if (e.impact === "critical" && !filtered) {
-          const pulse = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.038, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
-          pulse.position.z = stemH * 0.5;
-          g.add(pulse); pulses.push(pulse);
+    const ringR = Math.min(0.085, 0.045 + 0.011 * Math.sqrt(e.articleCount));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(ringR, ringR + 0.0045, 48), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: filtered ? 0.25 : 0.5, side: THREE.DoubleSide, depthWrite: false }));
+    g.add(ring);
+    const stemH = 0.045;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, stemH, 6), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8 }));
+    stem.rotation.x = Math.PI / 2; stem.position.z = stemH / 2;
+    g.add(stem);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(IMPACT_SIZE[e.impact] * (sel ? 1.35 : 1), 20, 20), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: filtered ? 0.7 : 0.5 + 0.5 * rec }));
+    core.position.z = stemH;
+    g.add(core);
+    const halo2 = new THREE.Mesh(new THREE.SphereGeometry(IMPACT_SIZE[e.impact] * 1.9, 16, 16), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: sel ? 0.28 : 0.13, depthWrite: false }));
+    halo2.position.z = stemH;
+    g.add(halo2);
+    if (e.impact === "critical" && !filtered) {
+      const pulse = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.038, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
+      pulse.position.z = stemH * 0.5;
+      g.add(pulse); pulses.push(pulse);
+    }
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.z = stemH; hit.userData.eventId = e.id;
+    g.add(hit); hitTargets.push(hit);
+          markerById.set(e.id, g);
+        } else {
+          const ms = cl.members; // most material first
+          const total = ms.reduce((t, m) => t + m.articleCount, 0);
+          const strongest = ms.reduce((b, m) => (IMPACT_ORDER.indexOf(m.impact) > IMPACT_ORDER.indexOf(b) ? m.impact : b), "low" as Impact);
+          const quiet = ms.every((m) => m.feed === "filtered");
+          const col = quiet ? 0xc3cddd : IMPACT_COLOR[strongest];
+          const intensity = ms.reduce((t, m) => t + m.materiality, 0) / ms.length / 100;
+          const r = Math.min(0.1, 0.03 + 0.011 * Math.sqrt(total));
+          const disc = (rad: number, op: number) => { const m = new THREE.Mesh(new THREE.CircleGeometry(rad, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false })); m.position.z = 0.002; g.add(m); };
+          disc(r * 2.3, 0.1 + 0.12 * intensity); disc(r * 1.55, 0.2 + 0.18 * intensity); disc(r, 0.92);
+          const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: countTexture(ms.length), transparent: true, depthWrite: false }));
+          label.scale.setScalar(r * 1.5); label.position.z = 0.012; g.add(label);
+          if (strongest === "critical" && !quiet) {
+            const pulse = new THREE.Mesh(new THREE.RingGeometry(r * 1.05, r * 1.18, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }));
+            pulse.position.z = 0.004; g.add(pulse); pulses.push(pulse);
+          }
+          const hit = new THREE.Mesh(new THREE.SphereGeometry(r * 1.4 + 0.015, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+          hit.position.z = 0.01; hit.userData.cluster = ms.map((m) => m.id);
+          g.add(hit); hitTargets.push(hit);
         }
-        const hit = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
-        hit.position.z = stemH; hit.userData.eventId = e.id;
-        g.add(hit); hitTargets.push(hit);
-        markerGroup.add(g); markerById.set(e.id, g);
-        g.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) disposables.push(m.geometry); if (m.material) disposables.push(m.material as THREE.Material); });
+        markerGroup.add(g);
       }
     };
     updateMarkers();
@@ -308,31 +307,7 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const arcGroup = new THREE.Group();
     world.add(arcGroup);
     const travellers: { mesh: THREE.Mesh; curve: THREE.QuadraticBezierCurve3; t: number; speed: number }[] = [];
-    const updateArcs = () => {
-      arcGroup.children.slice().forEach((c) => { arcGroup.remove(c); (c as THREE.Mesh).geometry?.dispose(); });
-      travellers.length = 0;
-      const { events, selectedId } = propsRef.current;
-      const e = events.find((x) => x.id === selectedId);
-      if (!e) return;
-      if (!e.location) return;
-      const from = (layout.get(e.id)?.pos ?? latLng(e.location.lat, e.location.lng, 1).normalize()).clone().multiplyScalar(1.01);
-      for (const m of e.affectedMarkets) {
-        const c = REGION_CENTER[m];
-        if (!c) continue;
-        const to = latLng(c[0], c[1], 1.01);
-        if (to.distanceTo(from) < 0.15) continue;
-        const mid = from.clone().add(to).multiplyScalar(0.5).normalize().multiplyScalar(1 + Math.min(0.55, from.distanceTo(to) * 0.42));
-        const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
-        const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.0028, 6, false), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: 0.55, depthWrite: false }));
-        arcGroup.add(tube);
-        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.01, 12, 12), new THREE.MeshBasicMaterial({ color: 0x73d8e8 }));
-        arcGroup.add(dot);
-        const end = new THREE.Mesh(new THREE.RingGeometry(0.018, 0.024, 32), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
-        end.position.copy(to); end.lookAt(to.clone().multiplyScalar(2));
-        arcGroup.add(end);
-        travellers.push({ mesh: dot, curve, t: Math.random(), speed: 0.25 + Math.random() * 0.1 });
-      }
-    };
+    const updateArcs = () => {}; // connection arcs were removed: they added clutter without adding information
     updateArcs();
     sync.current = { updateMarkers, updateCountry: paintCountry, updateArcs };
 
@@ -357,15 +332,16 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(ptr, camera);
     };
-    const pickMarker = () => ray.intersectObjects(hitTargets, false)[0]?.object.userData.eventId as string | undefined;
+    const pickMarker = () => { const o = ray.intersectObjects(hitTargets, false)[0]?.object; return o ? { id: o.userData.eventId as string | undefined, cluster: o.userData.cluster as string[] | undefined } : null; };
     let down = { x: 0, y: 0 };
     const onDown = (ev: PointerEvent) => { down = { x: ev.clientX, y: ev.clientY }; renderer.domElement.style.cursor = "grabbing"; controls.autoRotate = false; };
     const onUp = (ev: PointerEvent) => {
       renderer.domElement.style.cursor = "grab";
       if (Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 5) return;
       setPtr(ev);
-      const id = pickMarker();
-      if (id) { propsRef.current.onSelectEvent(id); return; }
+      const pk = pickMarker();
+      // A bubble opens its most material story; the rest stay in the bubble (click again for the next).
+      if (pk) { propsRef.current.onSelectEvent(pk.cluster ? pk.cluster[0] : pk.id!); return; }
       const hit = ray.intersectObject(body, false)[0];
       if (hit) {
         const { lat, lng } = toLatLng(world.worldToLocal(hit.point.clone()));
@@ -379,9 +355,9 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const onMove = (ev: PointerEvent) => {
       if (ev.buttons) { setHover(null); return; }
       setPtr(ev);
-      const id = pickMarker();
-      renderer.domElement.style.cursor = id ? "pointer" : "grab";
-      if (id) { const r = renderer.domElement.getBoundingClientRect(); setHover({ id, x: ev.clientX - r.left, y: ev.clientY - r.top }); } else setHover(null);
+      const pk = pickMarker();
+      renderer.domElement.style.cursor = pk ? "pointer" : "grab";
+      if (pk) { const r = renderer.domElement.getBoundingClientRect(); setHover({ id: pk.cluster ? pk.cluster[0] : pk.id!, n: pk.cluster?.length, x: ev.clientX - r.left, y: ev.clientY - r.top }); } else setHover(null);
     };
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
@@ -410,6 +386,8 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         pulses.forEach((p, i) => { const s = 1 + ((t * 0.6 + i * 0.3) % 1) * 1.9; p.scale.setScalar(s); (p.material as THREE.MeshBasicMaterial).opacity = 0.6 * (1 - ((t * 0.6 + i * 0.3) % 1)); });
         travellers.forEach((tr) => { tr.t = (tr.t + dt * tr.speed) % 1; tr.mesh.position.copy(tr.curve.getPoint(tr.t)); });
       } else travellers.forEach((tr) => tr.mesh.position.copy(tr.curve.getPoint(0.5)));
+      const b = bucketOf(camera.position.length());
+      if (b !== curBucket) { curBucket = b; updateMarkers(); }
       // Keep marker sizes legible when zoomed in
       const zf = THREE.MathUtils.clamp(camera.position.length() / 3.3, 0.55, 1.2);
       markerGroup.children.forEach((g) => g.scale.setScalar(zf));
@@ -442,6 +420,7 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         <div className="ns-glass pointer-events-none absolute z-10 max-w-[260px] rounded-xl px-3 py-2 text-xs" style={{ left: Math.min(hover.x + 14, 9999), top: hover.y + 14 }}>
           <div className="font-semibold leading-snug text-ink">{hovered.headline}</div>
           <div className="mt-1 text-muted">{hovered.location?.place ?? "Location not determined"} · {hovered.impact} impact · {hovered.articleCount} articles</div>
+          {hover.n && hover.n > 1 && <div className="mt-1 font-semibold text-cobalt">+{hover.n - 1} more nearby · click to step through, or zoom in to split</div>}
         </div>
       )}
     </div>
