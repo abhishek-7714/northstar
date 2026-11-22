@@ -17,7 +17,7 @@ See `IMPLEMENTATION_STATUS.md` for exactly what is verified, unverified and inco
 
 Hosting (Docker, optional login, Confluence permissions): see `HOSTING.md`.
 
-**First visit:** a guided tour starts automatically and explains each part of the app (replay with the **Tour** button; `?tour=1` forces it, `?tour=0` hides it).
+**First visit:** a short 7-step guided tour starts automatically and shows the main features (replay with the **Tour** button; `?tour=1` forces it, `?tour=0` hides it).
 
 The top-bar switch chooses **Live** (ingested news) or **Demo data** (seeded illustrative stories). They are never mixed and demo stories are never labelled live.
 

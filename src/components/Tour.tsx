@@ -30,66 +30,38 @@ const byHeading = (text: string, up?: string) => {
 function buildSteps(storyId: string | null): Step[] {
   const steps: Step[] = [
     { id: "welcome", group: "Welcome", place: "center", path: "/", title: "Welcome to Northstar", body: [
-      "Northstar reads the news, connects it to what NexusFlow is actually doing, and recommends what to do next: Discover → Connect → Recommend → Act.",
-      "NexusFlow is a fictional demo company. This 2-minute tour spotlights each real part of the app. Use ← → to move, Esc to leave, and replay it any time from the Tour button.",
+      "Northstar reads the news, connects it to what NexusFlow (a fictional company) is actually doing, and recommends what to do next.",
+      "Discover → Connect → Recommend → Act. Seven quick steps; ← → to move, Esc to leave.",
     ] },
-    { id: "nav", group: "Navigation", path: "/", place: "right", target: () => visible('nav[aria-label="Primary"]'), title: "Six sections", body: [
-      "For You: what needs the executive's attention today.", "Explore: broader discovery, with the interactive globe.", "Company: what Northstar knows about NexusFlow, with sources.",
-      "Actions: proposed document changes and the audit log.", "Alerts: critical and owner notifications, plus briefing previews.", "Settings: integrations, permissions and the news engine.",
-    ] },
-    { id: "mode", group: "Navigation", path: "/", place: "bottom", target: () => visible('[aria-label="Data source"]'), title: "Live data vs Demo data", body: [
-      "Live: articles ingested from real feeds and APIs in the last hours. Demo data: seeded, illustrative stories (including a critical OpenAI price cut) so the full flow is visible even on a quiet news day.",
-      "They are never mixed: Demo shows a banner and a “Demo data” badge on every story.",
-    ], tip: "Try it: flip to Demo data to see a critical story, then flip back." },
-    { id: "role", group: "Navigation", path: "/", place: "bottom", target: () => visible('button[aria-haspopup="listbox"]'), title: "Personalised by executive role", body: [
-      "The same events are ranked differently for each leader: the CFO sees FX and margin first, the CTO sees infrastructure and model costs.",
-    ], tip: "Try it: switch between CFO and CTO and watch the order change." },
-    { id: "refresh", group: "For You", path: "/", place: "bottom", target: () => visible('[data-tour="refresh"]'), title: "Freshness and trust", body: [
-      "The server refreshes every 10 minutes by itself. Refresh runs it now, with live progress and a summary of what was found.",
-      "“Pipeline health” opens the full picture: articles fetched, duplicates removed, events created, how many were filtered as irrelevant, and each source's health versus how much content it actually yields.",
-    ] },
-    { id: "filters", group: "For You", path: "/", place: "bottom", target: () => visible('[aria-label="Filter developments"]'), title: "Counts that match what you see", body: [
-      "All relevant, Critical, Important and Emerging filter events (not articles). Every number equals the rows listed under it.",
-    ] },
-    { id: "priority", group: "For You", path: "/", place: "left", target: () => visible('section[aria-label="Priority developments"]'), title: "Priority developments", body: [
-      "Each card is the minimum needed to decide whether to dig in: the headline, one sentence on why it matters to NexusFlow, and three separate signals: impact (business), direction, and confidence (evidence).",
-      "Source count and recency are shown but never change the impact. Click “View analysis” for the deeper layers.",
-    ] },
-    { id: "emerging", group: "For You", path: "/", place: "left", target: () => visible('section[aria-label="Emerging developments"]'), title: "Emerging developments", body: [
-      "Connected to NexusFlow, but lower in urgency or materiality. They are listed compactly and can be expanded.",
-      "Broader topics with no company connection are not mixed in here: they live in Explore. That separation is the relevance gate.",
-    ] },
+    { id: "feed", group: "For You", path: "/", place: "left", target: () => visible('section[aria-label="Priority developments"]'), title: "1 · The daily briefing", body: [
+      "Only what matters to NexusFlow, ranked for the selected executive: headline, one line on why, and separate impact, direction and confidence.",
+      "Top right: Live vs Demo data, the role switcher, and Refresh with a Pipeline health view.",
+    ], tip: "Try: switch to Demo data for a critical story." },
   ];
   if (storyId) {
     const p = `/story/${storyId}`;
     steps.push(
-      { id: "story-head", group: "A story", path: p, place: "bottom", target: () => visible("main header"), title: "A story in five seconds", body: ["Headline, a one-line implication, and the three signals. Impact, direction and confidence are deliberately separate: a widely reported story is not automatically a material one."] },
-      { id: "story-what", group: "A story", path: p, place: "left", target: () => document.getElementById("what"), title: "1 · What happened (facts)", body: ["Source-attributed facts only, with a link to each original publisher. It says whether a fact is “Verified at source” (primary or regulator) or “Reported by press”, and flags links that go through an aggregator such as Google News."] },
-      { id: "story-why", group: "A story", path: p, place: "left", target: () => document.getElementById("why"), title: "2 · Why it matters to NexusFlow", body: ["Interpretation (labelled as such): the business connection, severity, time horizon, the decision it touches, and the strongest links to internal assumptions and projects."] },
-      { id: "story-evidence", group: "A story", path: p, place: "left", target: () => document.getElementById("evidence"), title: "3 · Evidence", body: ["Every connection traces to the exact passage in an internal Confluence document (with a link), the external reporting, and the reasoning, with confidence and evidence quality. Click to expand it."], tip: "Check: the quoted passage is verbatim from the source page." },
-      { id: "story-act", group: "A story", path: p, place: "left", target: () => document.getElementById("act"), title: "4 · What should we do?", body: [
-        "A recommendation only when one is justified, with owner, timeframe, and what happens if you act or don't.",
-        "“Generate proposed update” shows a word-level diff to approve, edit or reject. Approval only records your decision; posting a labelled comment to Confluence is a separate, optional step that is off by default. Page bodies are never edited.",
+      { id: "story", group: "A story", path: p, place: "left", target: () => document.getElementById("what")?.parentElement ?? null, title: "2 · Connect: explain it, with proof", body: [
+        "Each story opens in layers: what happened (sourced facts), why it matters to NexusFlow, and the evidence.",
+        "Evidence quotes the exact internal document passage next to the news, so every claim can be traced.",
       ] },
-      { id: "story-method", group: "A story", path: p, place: "left", target: () => document.getElementById("method"), title: "Limitations, in plain sight", body: ["Each analysis states what it could not see: headlines and snippets only, rule-based reasoning unless an LLM is configured, and the sync state of the internal documents."] },
+      { id: "act", group: "A story", path: p, place: "left", target: () => document.getElementById("act"), title: "3 · Recommend and act", body: [
+        "A recommendation with owner, timeframe and consequences, then “Generate proposed update”: a diff you approve, edit or reject.",
+        "Nothing is written to your documents without your approval.",
+      ] },
     );
   }
   steps.push(
-    { id: "globe", group: "Explore", path: "/explore", place: "left", target: () => (document.querySelector('[role="img"][aria-label^="Interactive 3D globe"]')?.closest(".rounded-\\[28px\\]") as HTMLElement | null), title: "The interactive globe", body: [
-      "Drag to rotate, scroll to zoom, click a marker or a country. Each marker is one clustered event, not one article.",
-      "Colour and core size show business impact; the outer ring shows coverage volume; brightness shows recency. Only critical events pulse. Arcs show affected markets, which are separate from where it happened.",
-    ], tip: "Try it: click a marker to open its event panel." },
-    { id: "explore-filters", group: "Explore", path: "/explore", place: "bottom", target: () => visible('[aria-label="Topic filter"]'), title: "Filters and discoveries", body: ["Filter by topic, impact and date. Below the globe are role-relevant discoveries with no NexusFlow connection: technology, research, regulation and tools worth a look."] },
-    { id: "company", group: "Company", path: "/company", place: "bottom", target: () => visible('[role="tablist"]'), title: "What Northstar knows", body: ["Profile: editable by you, and never silently changed. Assumptions: each with its exact source passage, owner and status. Projects: Jira epics. Documents: the Confluence pages.", "A badge says whether this data is a synced snapshot or live."] },
-    { id: "actions", group: "Actions", path: "/actions", place: "bottom", target: () => visible('[role="tablist"]'), title: "Proposed, never imposed", body: ["Proposed document updates awaiting your decision, all recommendations, assigned actions, your corrections, and the audit log of every consequential action."] },
-    { id: "alerts", group: "Alerts", path: "/notifications", place: "bottom", target: () => visible('[role="tablist"]'), title: "Proactive, not noisy", body: ["Critical interrupts; important waits for the briefing; emerging never interrupts. Owner requests show what an assumption owner would receive and let you record their response. The briefing preview is a demo: nothing is sent."] },
-    { id: "integrations", group: "Settings", path: "/settings", place: "top", target: () => byHeading("Integrations"), title: "Integrations and permissions", body: ["Confluence and Jira are read-only by default. Slack, email and Drive are clearly labelled “Demo connection” and never pretend to be live.", "The Confluence permission level can allow approved proposals to be posted as comments, but only if the server also permits it."] },
-    { id: "engine", group: "Settings", path: "/settings", place: "top", target: () => byHeading("Source engine", ".ns-card"), title: "The news engine", body: ["Every source with its health and last error, enable/disable switches, and the job history. Providers that need a key show “Needs credentials” instead of faking a connection."] },
-    { id: "finish", group: "Done", place: "center", path: "/", title: "Reviewer quick-check", body: [
-      "1. Flip to Demo data and open the OpenAI price-cut story.", "2. Expand Evidence and compare the quoted passage with its Confluence page.", "3. Generate a proposed update, then approve or reject it and see the audit log.",
-      "4. On Live, press Refresh, then open Pipeline health.", "5. Click a globe marker in Explore.",
-      "Honesty labels to look for: “Demo data”, “Low confidence”, “Needs credentials”, “synced snapshot”, and “via Google News (redirect link)”.",
+    { id: "globe", group: "Explore", path: "/explore", place: "left", target: () => (document.querySelector('[role="img"][aria-label^="Interactive 3D globe"]')?.closest(".rounded-\\[28px\\]") as HTMLElement | null), title: "4 · Explore the world", body: [
+      "Drag, zoom, click a marker. Each marker is one event: colour is impact, ring size is coverage, brightness is recency.",
+    ], tip: "Try: click a marker." },
+    { id: "company", group: "Company", path: "/company", place: "bottom", target: () => visible('[role="tablist"]'), title: "5 · What Northstar knows", body: [
+      "The company profile, the assumptions it watches (with exact source passages and owners), Jira projects and Confluence documents.",
     ] },
+    { id: "finish", group: "Done", place: "center", path: "/", title: "That's the core", body: [
+      "Also: Actions (proposals and audit log), Alerts (critical vs emerging, briefing preview), and Settings (integrations, permissions, source health).",
+      "Honesty labels to look for: “Demo data”, “Low confidence”, “Needs credentials”, “synced snapshot”.",
+    ], tip: "Replay anytime with the Tour button." },
   );
   return steps;
 }
