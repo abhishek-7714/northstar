@@ -34,7 +34,7 @@ export default function ForYou() {
 
   return (
     <div className="mx-auto max-w-[860px]">
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="ns-eyebrow mb-1.5">{live ? today : "22 November 2026 · demo data"} · {role.short}</div>
           <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.025em] sm:text-[32px]">Good morning, {role.person.split(" ")[0]}.</h1>

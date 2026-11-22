@@ -1,60 +1,83 @@
 "use client";
 
-import { useState } from "react";
-import { Activity, AlertTriangle, CheckCircle2, RefreshCw, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Activity, RefreshCw } from "lucide-react";
 import PipelineHealth from "./PipelineHealth";
 import { useNS } from "./Providers";
-import { Button, cx, timeAgo } from "./ui";
+import { cx, timeAgo } from "./ui";
 
-const PHASES = [["fetching", "Fetching sources"], ["clustering", "Clustering events"], ["analysing", "Analysing against NexusFlow"], ["notifying", "Updating notifications"]] as const;
-
+/**
+ * One quiet row: when it was last updated, a Refresh button, and a health icon.
+ * While refreshing, progress is a thin line inside the button; the result arrives as a short toast.
+ * The full breakdown (counts, failures, per-source health) lives in Pipeline health.
+ */
 export default function RefreshBar() {
-  const { state, refresh, refreshJob, refreshSummary, refreshNow, dismissRefreshSummary } = useNS();
+  const { state, refresh, refreshJob, refreshSummary, refreshNow, dismissRefreshSummary, toast } = useNS();
   const [healthOpen, setHealthOpen] = useState(false);
   const live = state.dataMode === "live";
   const busy = !!refreshJob || !!refresh?.running;
   const job = refreshJob ?? refresh?.running ?? null;
   const last = refresh?.lastSuccess;
-  const enabled = refresh?.sources.filter((s) => s.enabled && s.state !== "not-configured") ?? [];
-  const healthy = enabled.filter((s) => s.state === "healthy").length;
-  const phaseIdx = job ? PHASES.findIndex(([k]) => k === job.stats.phase) : -1;
+
   const conns = job ? Object.values(job.stats.connectors) : [];
   const done = conns.filter((c) => !["pending", "running"].includes(c.status)).length;
+  const phase = job?.stats.phase;
+  // Fetching is most of the work; later phases fill the rest of the line.
+  const raw = !job ? 0 : phase === "fetching" ? 6 + (conns.length ? (done / conns.length) * 64 : 0) : phase === "clustering" ? 78 : phase === "analysing" ? 90 : 97;
+  // Never moves backwards while a refresh is running, and resets when it ends.
+  // Slow API providers can keep fetching after most sources are done, so the bar also creeps forward with elapsed time,
+  // capped well below completion: it can never claim "done" before the backend does.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { if (!busy) return; const t = setInterval(() => setNow(Date.now()), 400); return () => clearInterval(t); }, [busy]);
+  const creep = job && phase === "fetching" ? 6 + 70 * (1 - Math.exp(-Math.max(0, now - +new Date(job.started_at)) / 1000 / 4)) : 0;
+  const peak = useRef(0);
+  if (!busy) peak.current = 0; else peak.current = Math.max(peak.current, raw, creep);
+  const progress = peak.current;
+
+  const enabled = refresh?.sources.filter((s) => s.enabled && s.state !== "not-configured") ?? [];
+  const unhealthy = enabled.filter((s) => s.state === "failing" || s.state === "degraded" || s.state === "stale").length;
+
+  // The outcome is reported once, as a toast, and only after the backend has finished the job.
+  const doneAt = refreshSummary?.at;
+  useEffect(() => {
+    if (!refreshSummary) return;
+    const { job: j } = refreshSummary;
+    const s = j.stats;
+    const fails = s.failures.length;
+    const msg = j.status === "failed" ? `Refresh failed${j.error ? `: ${j.error}` : ""}`
+      : s.added === 0 && s.eventsUpdated === 0 && s.eventsCreated === 0 ? `Refreshed: nothing new${fails ? `, ${fails} source${fails > 1 ? "s" : ""} failed` : ""}`
+      : `Refreshed: ${s.added} new article${s.added === 1 ? "" : "s"}, ${s.eventsUpdated + s.eventsCreated} event${s.eventsUpdated + s.eventsCreated === 1 ? "" : "s"} changed${fails ? `, ${fails} source${fails > 1 ? "s" : ""} failed` : ""}`;
+    toast(msg);
+    dismissRefreshSummary();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doneAt]);
+
+  // The button itself shows progress, so this line stays calm and stable while a refresh runs.
+  const status = !live ? "Demo data" : last?.finished_at ? `Updated ${timeAgo(last.finished_at)}` : "Not updated yet";
+  const title = live && enabled.length ? `${enabled.length - unhealthy} of ${enabled.length} sources healthy · refreshes automatically every 10 minutes` : undefined;
 
   return (
-    <div data-tour="refresh">
+    <div data-tour="refresh" className="flex items-center gap-2.5">
       <PipelineHealth open={healthOpen} onClose={() => setHealthOpen(false)} />
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="text-right text-[12.5px] leading-snug text-muted">
-          {!live ? <span>Demo data</span> : busy ? <span className="font-semibold text-deep">Refreshing…</span> : last?.finished_at ? <span>Updated <b className="text-ink">{timeAgo(last.finished_at)}</b></span> : <span>Not refreshed yet</span>}
-          <div>{live ? <>{enabled.length ? `${healthy}/${enabled.length} sources healthy` : "No source health yet"}{refresh?.scheduler.running ? " · every 10 min" : " · scheduler off"} · </> : null}<button onClick={() => setHealthOpen(true)} aria-label="Open source health" title="Source pipeline health" className="inline-flex items-center gap-1 font-semibold text-cobalt hover:underline"><Activity size={12} />Sources</button></div>
-        </div>
-        <Button variant="secondary" onClick={() => void refreshNow()} disabled={!live || busy} aria-label="Refresh intelligence now"><RefreshCw size={15} className={cx(busy && "animate-spin")} />{busy ? "Refreshing" : "Refresh"}</Button>
-      </div>
-
-      {live && busy && job && (
-        <div className="ns-card mt-3 p-4 text-[13px]" role="status" aria-live="polite">
-          <ol className="flex flex-wrap gap-x-5 gap-y-1">
-            {PHASES.map(([k, label], i) => <li key={k} className={cx("font-semibold", i < phaseIdx ? "text-positive" : i === phaseIdx ? "text-deep" : "text-muted/60")}>{i < phaseIdx ? "✓ " : i === phaseIdx ? "● " : "○ "}{label}{k === "fetching" && i === phaseIdx ? ` (${done}/${conns.length || "…"})` : ""}</li>)}
-          </ol>
-          <div className="mt-2 text-muted">Discovered {job.stats.discovered} · new articles {job.stats.added} · duplicates removed {job.stats.duplicates}{job.stats.failures.length ? ` · ${job.stats.failures.length} source failure${job.stats.failures.length > 1 ? "s" : ""}` : ""}</div>
-        </div>
-      )}
-
-      {live && !busy && refreshSummary && (
-        <div className="ns-card mt-3 p-4 text-[13px]" role="status">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2 font-semibold">
-              {refreshSummary.job.status === "failed" ? <AlertTriangle size={16} className="text-critical" /> : refreshSummary.job.status === "partial" ? <AlertTriangle size={16} className="text-caution" /> : <CheckCircle2 size={16} className="text-positive" />}
-              {refreshSummary.job.status === "failed" ? "Refresh failed" : refreshSummary.job.status === "partial" ? "Refresh completed with source failures" : refreshSummary.job.stats.added === 0 && refreshSummary.job.stats.eventsUpdated === 0 ? "Refresh completed. No new developments." : "Refresh completed"}
-            </div>
-            <button onClick={dismissRefreshSummary} aria-label="Dismiss" className="text-muted hover:text-ink"><X size={15} /></button>
-          </div>
-          <div className="mt-1.5 text-muted">Discovered <b className="text-ink">{refreshSummary.job.stats.discovered}</b> articles · <b className="text-ink">{refreshSummary.job.stats.eventsCreated}</b> new events · <b className="text-ink">{refreshSummary.job.stats.eventsUpdated}</b> events updated · <b className="text-ink">{refreshSummary.job.stats.duplicates}</b> duplicates removed</div>
-          {refreshSummary.job.stats.failures.length > 0 && <ul className="mt-2 space-y-0.5 text-[12px] text-[#9a6410]">{refreshSummary.job.stats.failures.map((f) => <li key={f.source}><b>{f.source}</b>: {f.error}</li>)}</ul>}
-          {refreshSummary.job.error && <p className="mt-1 text-[12px] text-critical">{refreshSummary.job.error}</p>}
-        </div>
-      )}
+      <span className="text-[13px] font-medium leading-none text-muted" title={title}>{status}</span>
+      <button
+        type="button" onClick={() => void refreshNow()} disabled={!live || busy} aria-label={busy ? `Refreshing, ${Math.round(progress)} percent` : "Refresh intelligence now"}
+        className={cx("relative inline-flex h-10 items-center justify-center gap-2 overflow-hidden rounded-[10px] border px-4 text-sm font-semibold transition-colors", busy ? "min-w-[148px] border-[#bcd3ff] bg-white text-deep" : "border-line bg-white text-ink hover:border-[#c9d8f1] hover:bg-soft", !live && "pointer-events-none opacity-60")}
+      >
+        {/* The button is the progress bar: the fill sweeps left to right behind the label. */}
+        {busy && <span aria-hidden className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#d9e7ff] to-[#b9d0ff] transition-[width] duration-500 ease-out" style={{ width: `${progress}%` }} />}
+        <span className="relative z-10 inline-flex items-center gap-2">
+          <RefreshCw size={15} className={cx(busy && "animate-spin")} />
+          {busy ? <>Refreshing <span className="tabular-nums">{Math.round(progress)}%</span></> : "Refresh"}
+        </span>
+      </button>
+      <button
+        type="button" onClick={() => setHealthOpen(true)} aria-label="Open pipeline health" title={title ?? "Pipeline health"}
+        className="relative grid h-10 w-10 place-items-center rounded-[10px] border border-line bg-white text-muted transition-colors hover:border-[#c9d8f1] hover:bg-soft hover:text-ink"
+      >
+        <Activity size={16} />
+        {live && unhealthy > 0 && <span aria-hidden className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-caution ring-2 ring-white" />}
+      </button>
     </div>
   );
 }

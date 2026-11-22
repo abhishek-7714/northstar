@@ -66,7 +66,7 @@ function ExploreInner() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="ns-eyebrow mb-1.5">Explore · {role.short} lens</div>
           <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] sm:text-[32px]">What else is happening?</h1>

@@ -88,6 +88,33 @@ export default function Providers({ data: staticData, children }: { data: Static
   }, []);
 
   const mode = state.dataMode;
+
+  // One watcher follows whichever refresh job is running, whoever started it (this tab, the scheduler, another viewer),
+  // so the progress is always live and can never get stuck on a stale snapshot. Nothing is called "successful" before the backend says so.
+  const watching = useRef<string | null>(null);
+  const manualJob = useRef<string | null>(null);
+  const reloadRef = useRef<() => Promise<void>>(async () => undefined);
+  const watchJob = useCallback(async (jobId: string) => {
+    if (watching.current) return;
+    watching.current = jobId;
+    try {
+      for (;;) {
+        const j: Job | null = await fetch(`/api/refresh?job=${jobId}`, { cache: "no-store" }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+        if (!j) break;
+        setRefreshJob(j);
+        if (j.status !== "running") {
+          await reloadRef.current();
+          // A refresh you asked for always reports its outcome; a background one only speaks up if something changed or broke.
+          if (manualJob.current === jobId || j.stats.added > 0 || j.stats.failures.length > 0 || j.status === "failed") setRefreshSummary({ job: j, at: Date.now() });
+          break;
+        }
+        await new Promise((res) => setTimeout(res, 1000));
+      }
+    } finally {
+      watching.current = null; manualJob.current = null; setRefreshJob(null);
+    }
+  }, []);
+
   const reloadIntel = useCallback(async () => {
     try {
       const r = await fetch(`/api/intel?mode=${mode}`, { cache: "no-store" });
@@ -96,41 +123,33 @@ export default function Providers({ data: staticData, children }: { data: Static
       setIntel({ events: j.events, articles: j.articles, notifications: j.notifications, pipeline: j.pipeline, mode: j.mode, aliases: j.aliases });
       setRefresh(j.refresh);
       setIntelError(null);
-      if (j.refresh?.running) setRefreshJob((cur) => cur ?? j.refresh.running);
+      if (j.refresh?.running) void watchJob(j.refresh.running.id);
     } catch (e) {
       setIntelError(e instanceof Error ? e.message : "Failed to load intelligence");
     }
-  }, [mode]);
+  }, [mode, watchJob]);
+  useEffect(() => { reloadRef.current = reloadIntel; }, [reloadIntel]);
   useEffect(() => { if (hydrated) { setIntel(null); void reloadIntel(); } }, [hydrated, reloadIntel]);
-  // Passive status poll (also picks up scheduled refreshes completing in the background).
+  // Passive status poll: picks up scheduled refreshes that start while the page is open.
   useEffect(() => {
     if (!hydrated) return;
     const t = setInterval(async () => {
       try {
         const r: RefreshInfo = await fetch("/api/refresh", { cache: "no-store" }).then((x) => x.json());
-        setRefresh((prev) => {
-          if (prev?.running && !r.running) void reloadIntel(); // a job finished somewhere: pull the new feed
-          return r;
-        });
+        setRefresh(r);
+        if (r.running) void watchJob(r.running.id);
       } catch { /* status poll is best-effort */ }
-    }, 15000);
+    }, 10000);
     return () => clearInterval(t);
-  }, [hydrated, reloadIntel]);
+  }, [hydrated, watchJob]);
 
-  // Watch a refresh job until the backend reports it finished. Nothing is called "successful" before that.
   const refreshNow = useCallback(async () => {
     if (mode !== "live") return;
     const r = await fetch("/api/refresh", { method: "POST" }).then((x) => x.json());
     setRefreshSummary(null);
-    setRefreshJob(r.job);
-    for (;;) {
-      await new Promise((res) => setTimeout(res, 1500));
-      const j: Job | null = await fetch(`/api/refresh?job=${r.jobId}`, { cache: "no-store" }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
-      if (!j) break;
-      setRefreshJob(j);
-      if (j.status !== "running") { await reloadIntel(); setRefreshJob(null); setRefreshSummary({ job: j, at: Date.now() }); break; }
-    }
-  }, [mode, reloadIntel]);
+    manualJob.current = r.jobId; // joins an already-running job if there is one (requests coalesce)
+    await watchJob(r.jobId);
+  }, [mode, watchJob]);
 
   const data: ClientData = useMemo(() => ({
     ...staticData,

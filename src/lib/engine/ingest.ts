@@ -74,10 +74,11 @@ async function execute(jobId: string, trigger: string) {
     const row = rows.get(c.id)!;
     const reason = c.unavailable?.();
     if (!row.enabled) { stats.connectors[c.id] = { status: "skipped", fetched: 0, added: 0, duplicates: 0, error: "disabled" }; continue; }
-    if (reason) { stats.connectors[c.id] = { status: "not-configured", fetched: 0, added: 0, duplicates: 0, error: reason }; d.prepare("UPDATE sources SET last_status='not-configured', last_error=?, last_attempt_at=? WHERE id=?").run(reason, nowIso(), c.id); continue; }
+    if (reason) { stats.connectors[c.id] = { status: "not-configured", fetched: 0, added: 0, duplicates: 0, error: reason }; // Not an attempt: recording one would start the quota-guard window and delay the first real fetch after a key is added.
+      d.prepare("UPDATE sources SET last_status='not-configured', last_error=?, last_attempt_at=NULL WHERE id=?").run(reason, c.id); continue; }
     if (trigger !== "manual" && row.consecutive_failures >= 3 && row.last_attempt_at && Date.now() - +new Date(row.last_attempt_at) < backoffMs(row.consecutive_failures)) { stats.connectors[c.id] = { status: "skipped", fetched: 0, added: 0, duplicates: 0, error: `backing off after ${row.consecutive_failures} failures` }; continue; }
     // Quota guard: free API tiers have small daily quotas, so each provider has a minimum gap between runs (applies to manual refreshes too).
-    if (c.minIntervalMs && row.last_attempt_at && Date.now() - +new Date(row.last_attempt_at) < c.minIntervalMs) {
+    if (c.minIntervalMs && row.last_attempt_at && row.last_status !== "not-configured" && Date.now() - +new Date(row.last_attempt_at) < c.minIntervalMs) {
       const mins = Math.ceil((c.minIntervalMs - (Date.now() - +new Date(row.last_attempt_at))) / 60_000);
       stats.connectors[c.id] = { status: "skipped", fetched: 0, added: 0, duplicates: 0, error: `quota guard: next run in ~${mins} min` };
       continue;
