@@ -1,4 +1,4 @@
-import { aliasText, eventType, numberAgreementFor, numbers, placesIn, subjects } from "./normalize";
+import { aliasText, eventType, fxSeries, numberAgreementFor, numbers, placesIn, subjects } from "./normalize";
 import { jaccard, tokens } from "../pipeline/ingest";
 
 /**
@@ -8,9 +8,9 @@ import { jaccard, tokens } from "../pipeline/ingest";
  * carry no weight as evidence of a shared event, so they must be backed by an informative event type or a distinctive subject.
  */
 export interface Fingerprint {
-  subj: Set<string>; tok: Set<string>; type: string | null; nums: number[]; t: number; country: string | null; places: Set<string>; publisher: string;
+  subj: Set<string>; tok: Set<string>; type: string | null; nums: number[]; t: number; country: string | null; places: Set<string>; publisher: string; fx: "INR" | "converter" | null;
 }
-export const CLUSTER_VERSION = "v6-hyphen-brands";
+export const CLUSTER_VERSION = "v7-fx-series";
 const ALWAYS_HUB = new Set(["ai", "usd", "eu", "us", "google", "microsoft", "amazon", "meta", "aws"]);
 export const MERGE_THRESHOLD = 0.42;
 /** 'launch' describes thousands of unrelated product notices, so it is not evidence that two articles are one event. */
@@ -20,7 +20,7 @@ export function fingerprint(a: { headline: string; summary: string | null; publi
   const text = `${a.headline}. ${a.summary ?? ""}`;
   return {
     subj: subjects(text), tok: tokens(aliasText(a.headline)), type: eventType(a.headline), nums: numbers(text),
-    t: +new Date(a.published_at), country: a.location_json ? ((l) => (l.basis === "source" || l.basis === "entity" ? null : (l.country as string)))(JSON.parse(a.location_json)) : null, places: placesIn(a.headline), publisher: (a.publisher ?? "").toLowerCase(),
+    t: +new Date(a.published_at), country: a.location_json ? ((l) => (l.basis === "source" || l.basis === "entity" ? null : (l.country as string)))(JSON.parse(a.location_json)) : null, places: placesIn(a.headline), fx: fxSeries(a.headline), publisher: (a.publisher ?? "").toLowerCase(),
   };
 }
 
@@ -67,12 +67,22 @@ export function pairScore(a: Fingerprint, b: Fingerprint): PairResult {
   if (sharedCore === 0 && num === "conflict") score *= 0.5;
   // Disjoint distinctive subjects on both sides ("River Mobility" vs "Traya") = different subjects.
   if (ca.size > 0 && cb.size > 0 && sharedCore === 0) score *= 0.5;
+  // One currency's running rate story: every same-day report belongs together whatever figure it quotes. Calculator pages never join news.
+  if (a.fx === "converter" || b.fx === "converter") { if (a.fx !== b.fx) score *= 0.2; }
+  else if (a.fx && a.fx === b.fx && hours <= 36) return { score: Math.max(score, 0.72), eligible: true, reason: `${a.fx} rate story, ${hours.toFixed(1)}h apart` };
   return { score, eligible, reason: `core ${sharedCore}, tokJ ${tokJ.toFixed(2)}, type ${informative ? a.type : "-"}, ${hours.toFixed(1)}h, numbers ${num}${placeConflict ? ", place conflict" : ""}` };
 }
 
 /** Event-level decision: average similarity to current members, and at least one member pair that is eligible. */
 export function shouldJoin(f: Fingerprint, members: Fingerprint[]): { join: boolean; score: number } {
   const rs = members.map((m) => pairScore(f, m));
+  // A running rate story (one currency) spans many reports across a day or two; older members fall outside a new report's
+  // time window and would drag an average down, so it joins on its best same-series match, within a bounded span.
+  if (f.fx === "INR") {
+    const ts = [f.t, ...members.map((m) => m.t)];
+    const bounded = Math.max(...ts) - Math.min(...ts) <= 72 * 3600_000;
+    if (bounded && rs.some((r) => r.eligible && r.score >= 0.72)) return { join: true, score: Math.max(...rs.map((r) => r.score)) };
+  }
   const avg = rs.reduce((s, r) => s + r.score, 0) / rs.length;
   return { join: avg >= MERGE_THRESHOLD && rs.some((r) => r.eligible && r.score >= MERGE_THRESHOLD), score: avg };
 }

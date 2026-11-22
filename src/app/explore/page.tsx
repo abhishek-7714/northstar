@@ -98,7 +98,7 @@ function ExploreInner() {
 
       {/* Globe + panel */}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="relative h-[460px] overflow-hidden rounded-[28px] border border-white/80 bg-[radial-gradient(ellipse_at_50%_45%,#ffffff_0%,#eaf2ff_55%,#dbe8ff_100%)] shadow-[0_20px_60px_rgba(34,66,120,0.12)] sm:h-[600px]">
+        <div className="relative h-[560px] overflow-hidden rounded-[28px] border border-white/80 bg-[radial-gradient(ellipse_at_50%_45%,#ffffff_0%,#eaf2ff_55%,#dbe8ff_100%)] shadow-[0_20px_60px_rgba(34,66,120,0.12)] sm:h-[clamp(580px,calc(100vh-200px),820px)]">
           {webgl ? (
             <Globe ref={globeRef} events={filtered.filter((e) => !!e.location)} selectedId={selected} selectedCountry={country} now={NOW_ISO} onSelectEvent={pick} onSelectCountry={(c) => { setCountry(c); setSelected(null); }} onUnsupported={() => setWebgl(false)} />
           ) : (

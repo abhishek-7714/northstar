@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { feature, mesh } from "topojson-client";
+import { feature, neighbors } from "topojson-client";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import type { Topology } from "topojson-specification";
 import countriesTopo from "world-atlas/countries-110m.json";
@@ -38,7 +38,7 @@ const MARKER_GAP = 0.12; // minimum distance between marker centres on the unit 
  * others are placed on a sunflower spiral around it until they clear every marker already placed (a thin line links each back
  * to the real place, so the layout never misleads). Deterministic: same events, same layout.
  */
-function layoutMarkers(events: NewsEvent[]) {
+function layoutMarkers(events: NewsEvent[], countryAt: (lat: number, lng: number) => number) {
   const out = new Map<string, { pos: THREE.Vector3; anchor: THREE.Vector3 }>();
   const placed: THREE.Vector3[] = [];
   const order = events.filter((e) => e.location).sort((a, b) => b.materiality - a.materiality || a.id.localeCompare(b.id));
@@ -48,12 +48,19 @@ function layoutMarkers(events: NewsEvent[]) {
     if (east.lengthSq() < 1e-6) east.set(1, 0, 0);
     east.normalize();
     const north = anchor.clone().cross(east).normalize();
-    let pos = anchor;
-    for (let k = 0; k < 150; k++) {
-      const r = MARKER_GAP * 0.9 * Math.sqrt(k), th = k * 2.39996;
-      const cand = k === 0 ? anchor : anchor.clone().addScaledVector(east, Math.cos(th) * r).addScaledVector(north, Math.sin(th) * r).normalize();
-      if (placed.every((q) => q.distanceTo(cand) >= MARKER_GAP)) { pos = cand; break; }
+    const home = (() => { const { lat, lng } = toLatLng(anchor); return countryAt(lat, lng); })();
+    let pos: THREE.Vector3 | null = null;
+    // Markers stay on land: first inside the event's own country, then on any neighbouring land. Never in the ocean.
+    for (const tier of [0, 1]) {
+      for (let k = 0; k < 160 && !pos; k++) {
+        const r = MARKER_GAP * 0.9 * Math.sqrt(k), th = k * 2.39996;
+        const cand = k === 0 ? anchor : anchor.clone().addScaledVector(east, Math.cos(th) * r).addScaledVector(north, Math.sin(th) * r).normalize();
+        if (k > 0) { const { lat, lng } = toLatLng(cand); const id = countryAt(lat, lng); if (tier === 0 ? !(home > 0 && id === home) : id <= 0) continue; }
+        if (placed.every((q) => q.distanceTo(cand) >= MARKER_GAP)) pos = cand;
+      }
+      if (pos) break;
     }
+    pos ??= anchor;
     placed.push(pos);
     out.set(e.id, { pos, anchor });
   }
@@ -76,6 +83,35 @@ function toLatLng(p: THREE.Vector3) {
 
 const topo = countriesTopo as unknown as Topology;
 const countries = (feature(topo, topo.objects.countries) as unknown as GeoJSON.FeatureCollection<GeoJSON.Geometry, { name: string }>).features;
+
+/**
+ * Four-colour the map so no two bordering countries share a colour (planar graphs always allow it). DSATUR with backtracking on the
+ * real adjacency from the topology; a step cap guards against a pathological search, falling back to a greedy assignment.
+ */
+function fourColor(adj: number[][]): number[] {
+  const n = adj.length, col: number[] = new Array(n).fill(-1);
+  let steps = 0;
+  const solve = (left: number): boolean => {
+    if (!left) return true;
+    if (++steps > 200_000) return false;
+    let v = -1, best = -1;
+    for (let i = 0; i < n; i++) {
+      if (col[i] !== -1) continue;
+      const sat = new Set(adj[i].map((u) => col[u]).filter((c) => c >= 0)).size;
+      const score = sat * 1000 + adj[i].length;
+      if (score > best) { best = score; v = i; }
+    }
+    for (let c = 0; c < 4; c++) {
+      if (adj[v].every((u) => col[u] !== c)) { col[v] = c; if (solve(left - 1)) return true; col[v] = -1; }
+    }
+    return false;
+  };
+  if (!solve(n)) { col.fill(-1); for (let i = 0; i < n; i++) { const used = new Set(adj[i].map((u) => col[u])); col[i] = [0, 1, 2, 3].find((c) => !used.has(c)) ?? 0; } }
+  return col;
+}
+const COUNTRY_COLOR = fourColor(neighbors((topo.objects.countries as unknown as { geometries: unknown[] }).geometries as never));
+// Four bright tints (sky, cyan, violet, mint): no white, and no warm hue, so the red and amber impact markers stay distinct.
+const PALETTE = [0x7db4ff, 0x62d6e0, 0xa38cff, 0x72e0b0].map((h) => new THREE.Color(h));
 
 function buildIdMap(w: number, h: number) {
   const c = document.createElement("canvas");
@@ -123,7 +159,7 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
-    const HOME = { lat: 22, lng: 35, dist: 3.35 };
+    const HOME = { lat: 22, lng: 35, dist: 3.0 };
     const setCam = (lat: number, lng: number, dist: number) => camera.position.copy(latLng(lat, lng, dist));
     setCam(HOME.lat, HOME.lng, HOME.dist);
 
@@ -184,7 +220,7 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       dummy.position.copy(pt.p); dummy.lookAt(pt.p.clone().multiplyScalar(2)); dummy.updateMatrix();
       hexes.setMatrixAt(i, dummy.matrix);
       const shade = 0.88 + 0.12 * Math.sin(pt.p.x * 7 + pt.p.y * 5) * Math.cos(pt.p.z * 6);
-      tmp.setRGB(shade, shade + 0.02, 1);
+      tmp.copy(PALETTE[COUNTRY_COLOR[pt.id - 1] ?? 0]).multiplyScalar(shade);
       baseCol.set([tmp.r, tmp.g, tmp.b], i * 3);
       hexes.setColorAt(i, tmp);
     });
@@ -211,33 +247,13 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const markerById = new Map<string, THREE.Group>();
     const disposables: { dispose: () => void }[] = [hexGeo, hexMat];
 
-    // Minimal country boundaries: one thin line layer, built once from the same topology as the land.
-    {
-      const lines = mesh(topo, topo.objects.countries as never) as unknown as GeoJSON.MultiLineString;
-      const verts: number[] = [];
-      const seg = (a: number[], b: number[]) => { const A = latLng(a[1], a[0], 1.0045), B = latLng(b[1], b[0], 1.0045); verts.push(A.x, A.y, A.z, B.x, B.y, B.z); };
-      for (const line of lines.coordinates) {
-        for (let i = 1; i < line.length; i++) {
-          const a = line[i - 1], b = line[i];
-          if (Math.abs(b[0] - a[0]) > 180 || (a[1] < -58 && b[1] < -58)) continue; // antimeridian jump, Antarctica
-          const steps = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / 1.5));
-          let prev = a;
-          for (let k = 1; k <= steps; k++) { const t = k / steps, cur = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; seg(prev, cur); prev = cur; }
-        }
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
-      const mat = new THREE.LineBasicMaterial({ color: 0x4a72d8, transparent: true, opacity: 0.85, depthWrite: false });
-      world.add(new THREE.LineSegments(geo, mat));
-      disposables.push(geo, mat);
-    }
     let layout = new Map<string, { pos: THREE.Vector3; anchor: THREE.Vector3 }>();
 
     const updateMarkers = () => {
       markerGroup.children.slice().forEach((c) => markerGroup.remove(c));
       hitTargets.length = 0; pulses.length = 0; markerById.clear();
       const { events, selectedId, now } = propsRef.current;
-      layout = layoutMarkers(events);
+      layout = layoutMarkers(events, countryAt);
       for (const e of events) {
         if (!e.location) continue;
         const g = new THREE.Group();

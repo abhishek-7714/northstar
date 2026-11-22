@@ -104,6 +104,19 @@ export function locate(headline: string, summary: string, institution?: GeoPoint
   return extractLocation(headline) ?? institution ?? entityLocation(headline) ?? extractLocation(summary) ?? entityLocation(summary) ?? null;
 }
 
+/**
+ * Currency-rate stories: "Rupee strengthens 17 paise to 93.15", "Rupee ends flat", "Rupee at 7-month high" are one running
+ * story about one currency, even though every outlet quotes a slightly different figure. Returns "INR" for Indian-rupee market
+ * moves, "converter" for calculator pages ("Convert 1 USDC to INR"), null otherwise. Other countries' rupees are not INR.
+ */
+export function fxSeries(headline: string): "INR" | "converter" | null {
+  if (/^\s*convert\s+[\d.,]+\s/i.test(headline)) return "converter";
+  if (!/\b(rupee|rupees|inr)\b/i.test(headline)) return null;
+  if (/sri lanka|sri lankan|pakistan|\bpkr\b|\blkr\b|nepal|cbsl|indonesia|rupiah|mauritius|seychelles/i.test(headline)) return null;
+  if (/\b(earnings|profit|margins?|it firms|it services|it stocks|exporters' earnings)\b/i.test(headline)) return null; // sector-impact analysis is its own story
+  return /\b(dollar|usd|forex|paise|trade|trading|gains?|gained|strengthen\w*|weaken\w*|appreciat\w*|deprec\w*|rises?|rose|rising|falls?|fell|ends|closes?|opens?|settles?|steady|unchanged|flat|inches|hits?|high|low|outflows?|inflows?|fpi|crosses|storms|slips|climbs|surges|jumps|below|above)\b/i.test(headline) ? "INR" : null;
+}
+
 export function parseDate(s: string | undefined | null): string | null {
   if (!s) return null;
   // compact ISO form 20261122T043000Z (also accepted)
