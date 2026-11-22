@@ -20,7 +20,7 @@ export function fingerprint(a: { headline: string; summary: string | null; publi
   const text = `${a.headline}. ${a.summary ?? ""}`;
   return {
     subj: subjects(text), tok: tokens(aliasText(a.headline)), type: eventType(a.headline), nums: numbers(text),
-    t: +new Date(a.published_at), country: a.location_json ? (JSON.parse(a.location_json).country as string) : null, places: placesIn(a.headline), publisher: (a.publisher ?? "").toLowerCase(),
+    t: +new Date(a.published_at), country: a.location_json ? ((l) => (l.basis === "source" ? null : (l.country as string)))(JSON.parse(a.location_json)) : null, places: placesIn(a.headline), publisher: (a.publisher ?? "").toLowerCase(),
   };
 }
 

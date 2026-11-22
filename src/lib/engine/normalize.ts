@@ -44,6 +44,7 @@ export const cleanSummary = (s: string | undefined, max = 420) => {
 export const headlineKey = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export const contentHash = (headline: string, summary: string) => sha1(headlineKey(headline) + "|" + headlineKey(summary).slice(0, 200));
 
+import { COUNTRY_PLACES } from "./geo";
 // ---- location (gazetteer): places explicitly mentioned in headline/summary. Never guessed. ----
 interface Place { re: RegExp; geo: GeoPoint }
 const P = (names: string[], place: string, country: string, lat: number, lng: number): Place => ({
@@ -87,7 +88,7 @@ const GAZETTEER: Place[] = [
 /** Earliest explicit place mention in the text. Returns null when none: we never fabricate a location. */
 export function extractLocation(text: string): GeoPoint | null {
   let best: { idx: number; geo: GeoPoint } | null = null;
-  for (const p of GAZETTEER) {
+  for (const p of [...GAZETTEER, ...COUNTRY_PLACES]) {
     const m = p.re.exec(text);
     if (m && (best === null || m.index < best.idx)) best = { idx: m.index, geo: p.geo };
   }

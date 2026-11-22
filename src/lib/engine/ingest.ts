@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { db, nowIso } from "./db";
 import { buildConnectors, syncSourceRows, type SourceRow } from "./connectors";
 import { ConnectorError, type SourceConnector } from "./connectors/types";
-import { clusterNewArticles, ensureClusterVersion, storeArticles } from "./store";
+import { backfillLocations, clusterNewArticles, ensureClusterVersion, storeArticles } from "./store";
 import { analyzePending } from "./intel/analyze";
 import { syncNotifications } from "./read";
 
@@ -39,6 +39,7 @@ function save(id: string, stats: JobStats, patch: { status?: string; finished?: 
 export function startRefresh(trigger: "scheduled" | "manual" | "worker"): { jobId: string; coalesced: boolean } {
   const d = db();
   syncSourceRows();
+  backfillLocations(); // give previously unmapped stories their closest defensible country (no-op once done)
   ensureClusterVersion(); // re-cluster existing data once if the clustering algorithm changed
   // Abandon stale jobs left behind by a crashed process.
   const staleBefore = new Date(Date.now() - STALE_MS).toISOString();

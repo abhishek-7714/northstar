@@ -190,7 +190,7 @@ function EventPanel({ e, onClose }: { e: NewsEvent; onClose: () => void }) {
       <h3 className="mt-3 text-[19px] font-semibold leading-snug tracking-[-0.01em]">{e.headline}</h3>
       <p className="mt-2 text-[14px] leading-relaxed text-[#2b3a57]">{e.summary}</p>
       <dl className="mt-4 grid grid-cols-2 gap-3 text-[12.5px]">
-        <div className="rounded-xl bg-[#f6f9ff] p-3"><dt className="ns-eyebrow">Event location</dt><dd className="mt-1 font-semibold">{e.location ? `${e.location.place}, ${e.location.country}` : "Not determined"}</dd></div>
+        <div className="rounded-xl bg-[#f6f9ff] p-3"><dt className="ns-eyebrow">Event location</dt><dd className="mt-1 font-semibold">{e.location ? `${e.location.place}, ${e.location.country}${e.location.basis === "source" ? " (approx.)" : ""}` : "Not determined"}</dd></div>
         <div className="rounded-xl bg-[#f6f9ff] p-3"><dt className="ns-eyebrow">Affected markets</dt><dd className="mt-1 font-semibold">{e.affectedMarkets.length ? e.affectedMarkets.join(", ") : "Not determined"}</dd></div>
         <div className="rounded-xl bg-[#f6f9ff] p-3"><dt className="ns-eyebrow">Coverage</dt><dd className="mt-1 font-semibold">{e.articleCount} {e.articleCount === 1 ? "article" : "articles"} · {e.sourceCount} independent {e.sourceCount === 1 ? "source" : "sources"}</dd></div>
         <div className="rounded-xl bg-[#f6f9ff] p-3"><dt className="ns-eyebrow">Impact</dt><dd className="mt-1 font-semibold capitalize">{e.impact} ({e.materiality}/100)</dd></div>

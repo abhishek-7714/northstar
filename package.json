@@ -9,7 +9,7 @@
     "lint": "eslint",
     "worker": "tsx scripts/worker.ts",
     "ingest": "tsx scripts/worker.ts --once",
-    "verify": "tsx scripts/cluster-regression.ts && tsx scripts/verify-providers.ts && tsx scripts/verify-writeback.ts && tsx scripts/verify.ts",
+    "verify": "tsx scripts/cluster-regression.ts && tsx scripts/verify-providers.ts && tsx scripts/verify-writeback.ts && tsx scripts/verify-geo.ts && tsx scripts/verify.ts",
     "verify:clustering": "tsx scripts/cluster-regression.ts",
     "verify:writeback": "tsx scripts/verify-writeback.ts",
     "verify:providers": "tsx scripts/verify-providers.ts"

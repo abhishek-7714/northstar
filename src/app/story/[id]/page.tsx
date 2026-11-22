@@ -77,7 +77,7 @@ export default function Story() {
           <p className="text-[15px] leading-relaxed">{a.whatHappened}</p>
           {lead && e.origin === "live" && <p className="mt-1 text-xs text-muted">Summary from {lead.publisher}{lead.fullTextAvailable ? "" : "; full article not retrieved"}.</p>}
           {(e.location || e.affectedMarkets.length > 0) && <dl className="mt-4 grid gap-3 text-[13px] sm:grid-cols-2">
-            {e.location && <div><dt className="ns-eyebrow">Event location</dt><dd className="mt-0.5 font-semibold">{e.location.place}, {e.location.country}{e.location.basis && <span className="font-normal text-muted"> ({e.location.basis === "text" ? "named in coverage" : e.location.basis === "institution" ? "institution's location" : e.location.basis})</span>}</dd></div>}
+            {e.location && <div><dt className="ns-eyebrow">Event location</dt><dd className="mt-0.5 font-semibold">{e.location.place}, {e.location.country}{e.location.basis && <span className="font-normal text-muted"> ({e.location.basis === "text" ? "named in coverage" : e.location.basis === "institution" ? "institution's location" : e.location.basis === "source" ? "approximate: publisher's home country" : e.location.basis})</span>}</dd></div>}
             {e.affectedMarkets.length > 0 && <div><dt className="ns-eyebrow">Affected markets</dt><dd className="mt-0.5 font-semibold">{e.affectedMarkets.join(", ")}</dd></div>}
           </dl>}
           <div className="mt-5 text-[13px] font-medium text-muted">Coverage · {arts.length} articles{e.duplicatesRemoved ? ` · ${e.duplicatesRemoved} duplicate removed` : ""}</div>
