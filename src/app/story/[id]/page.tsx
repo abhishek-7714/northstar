@@ -116,6 +116,35 @@ export default function Story() {
             </ul>
           )}
           {effects.length > 2 && <button onClick={() => setMoreConn((v) => !v)} className="mt-2 text-[13px] font-semibold text-cobalt hover:underline">{moreConn ? "Show fewer" : `Show ${effects.length - 2} more connection${effects.length - 2 > 1 ? "s" : ""}`}</button>}
+          {(a.secondOrder?.length ?? 0) > 0 && (
+            <div className="mt-5">
+              <div className="ns-eyebrow mb-2 flex items-center gap-2">Possible knock-on effects <Badge tone="neutral">Inference</Badge></div>
+              <ul className="space-y-2.5">
+                {a.secondOrder!.map((c) => {
+                  const start = assumptions.find((s) => s.id === c.assumptionId);
+                  return (
+                    <li key={c.assumptionId + c.headline} className="rounded-xl border border-line px-4 py-3">
+                      <p className="text-[14px] font-semibold leading-snug">{c.headline}</p>
+                      <ol className="mt-2 space-y-1.5 border-l-2 border-[#d9e7ff] pl-3.5 text-[13.5px]">
+                        {start && <li className="text-muted">Starts from: {start.statement}</li>}
+                        {c.hops.map((h, k) => {
+                          const as = h.assumptionId ? assumptions.find((s) => s.id === h.assumptionId) : undefined;
+                          const ep = h.projectKey ? data.atlassian.epics.find((x) => x.key === h.projectKey) : undefined;
+                          return (
+                            <li key={k}>
+                              <span className="font-medium">{h.consequence}</span>
+                              <span className="block text-xs text-muted">{h.mechanism}{(as || ep) && <> · Touches {as ? `${as.id}` : ""}{as && ep ? " and " : ""}{ep ? ep.name : ""}</>}</span>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                      <p className="mt-2 text-[11.5px] text-muted">AI inference, {c.confidence} confidence. Chained through NexusFlow&apos;s own assumptions and projects; not evidence from the sources.</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </Disclosure>
 
         {/* C */}

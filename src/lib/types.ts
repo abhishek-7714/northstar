@@ -70,6 +70,14 @@ export interface AssumptionEffect {
   confidence: Confidence;
 }
 
+/** Inference only: a bounded chain of knock-on effects that runs through real assumptions and projects. Never evidence. */
+export interface SecondOrderChain {
+  assumptionId: string; // the first-order assumption the chain starts from
+  headline: string;
+  confidence: "low" | "medium";
+  hops: { consequence: string; mechanism: string; assumptionId?: string; projectKey?: string }[];
+}
+
 export interface EvidenceItem {
   kind: "fact" | "internal" | "interpretation" | "recommendation";
   text: string;
@@ -137,6 +145,8 @@ export interface EventAnalysis {
   timeHorizon?: string;
   limitations?: string[];
   engine?: string;
+  /** LLM-inferred knock-on effects (max 2 chains, 2 hops each), each hop anchored to a real assumption or Jira project. */
+  secondOrder?: SecondOrderChain[];
 }
 
 export type AnalysisStatus = "analysed" | "insufficient" | "failed" | "filtered";
