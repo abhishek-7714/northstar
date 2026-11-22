@@ -16,7 +16,9 @@ process.env.NORTHSTAR_SCHEDULER = "off";
 
 type Item = { title: string; link: string; desc: string; ageMin: number };
 const feeds: Record<string, { items: Item[]; mode: "ok" | "500" | "429" }> = { a: { items: [], mode: "ok" }, b: { items: [], mode: "ok" }, c: { items: [], mode: "ok" } };
-const xml = (name: string, items: Item[]) => `<?xml version="1.0"?><rss version="2.0"><channel><title>${name}</title>${items.map((i) => `<item><title><![CDATA[${i.title}]]></title><link>${i.link}</link><description><![CDATA[${i.desc}]]></description><pubDate>${new Date(Date.now() - i.ageMin * 60000).toUTCString()}</pubDate></item>`).join("")}</channel></rss>`;
+// Fixed reference time: a real feed's publish times do not drift forward between requests, so neither may the fixture's.
+const T0 = Date.now();
+const xml = (name: string, items: Item[]) => `<?xml version="1.0"?><rss version="2.0"><channel><title>${name}</title>${items.map((i) => `<item><title><![CDATA[${i.title}]]></title><link>${i.link}</link><description><![CDATA[${i.desc}]]></description><pubDate>${new Date(T0 - i.ageMin * 60000).toUTCString()}</pubDate></item>`).join("")}</channel></rss>`;
 const server = http.createServer((req, res) => {
   const f = feeds[(req.url ?? "").replace(/^\/feed-|\.xml.*$/g, "")];
   if (!f) { res.writeHead(404).end(); return; }
