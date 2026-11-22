@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
+/* Northstar design tokens (from brand/design-tokens.json) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ns-primary: #3567f6;
+  --ns-deep: #244ccb;
+  --ns-soft: #eef5ff;
+  --ns-bg: #f8fbff;
+  --ns-surface: #ffffff;
+  --ns-ink: #17233b;
+  --ns-muted: #667085;
+  --ns-line: #e5ecf5;
+  --ns-lavender: #eae9ff;
+  --ns-cyan: #73d8e8;
+  --ns-positive: #159b72;
+  --ns-caution: #e5a23b;
+  --ns-critical: #d95766;
+  --ns-shadow: 0 8px 28px rgba(34, 66, 120, 0.07);
+  --ns-shadow-hover: 0 14px 36px rgba(34, 66, 120, 0.12);
+  --ns-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cobalt: var(--ns-primary);
+  --color-deep: var(--ns-deep);
+  --color-soft: var(--ns-soft);
+  --color-canvas: var(--ns-bg);
+  --color-ink: var(--ns-ink);
+  --color-muted: var(--ns-muted);
+  --color-line: var(--ns-line);
+  --color-lavender: var(--ns-lavender);
+  --color-cyan: var(--ns-cyan);
+  --color-positive: var(--ns-positive);
+  --color-caution: var(--ns-caution);
+  --color-critical: var(--ns-critical);
+  --font-sans: var(--font-manrope), "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --radius-card: 18px;
+  --radius-control: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html, body { height: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--ns-ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(115, 216, 232, 0.22), transparent 60%),
+    radial-gradient(900px 600px at -5% 10%, rgba(53, 103, 246, 0.10), transparent 60%),
+    linear-gradient(180deg, #f3f8ff 0%, #f8fbff 40%, #f6f9ff 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ns-card {
+  background: var(--ns-surface);
+  border: 1px solid var(--ns-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--ns-shadow);
+  transition: box-shadow 220ms var(--ns-ease), transform 220ms var(--ns-ease), border-color 220ms var(--ns-ease);
+}
+.ns-card-hover:hover { box-shadow: var(--ns-shadow-hover); transform: translateY(-2px); border-color: #d6e2f5; }
+.ns-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--ns-shadow);
+}
+.ns-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ns-muted); }
+.ns-focus:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ns-primary); outline-offset: 2px; border-radius: 10px;
+}
+.ns-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.ns-scroll::-webkit-scrollbar-thumb { background: #d3def0; border-radius: 8px; }
+
+@keyframes ns-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.ns-skeleton {
+  background: linear-gradient(90deg, #eef3fb 0%, #f7faff 50%, #eef3fb 100%);
+  background-size: 800px 100%; animation: ns-shimmer 1.6s infinite linear; border-radius: 10px;
+}
+@keyframes ns-pulse-ring { 0% { transform: scale(0.8); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+.ns-pulse { animation: ns-pulse-ring 2.4s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

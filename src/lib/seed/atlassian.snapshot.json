@@ -1,0 +1,756 @@
+{
+ "site": "mediadotnet.atlassian.net",
+ "capturedAt": "2026-11-22T08:15:00.000Z",
+ "capturedVia": "Atlassian MCP read of the live site",
+ "pages": [
+  {
+   "id": "66735",
+   "title": "Leadership Decision Log",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/66735/Leadership+Decision+Log",
+   "owner": "Hannah Wright, Chief of Staff",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:12:04.000Z"
+  },
+  {
+   "id": "393261",
+   "title": "Vendor Evaluation: Speech Recognition and TTS",
+   "space": "NexusFlow Engineering and Tech",
+   "spaceKey": "NXENG",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXENG/pages/393261/Vendor+Evaluation+Speech+Recognition+and+TTS",
+   "owner": "Siddharth Pillai, Engineering Manager, Voice",
+   "status": "FINAL",
+   "updated": "2026-11-22T08:10:57.000Z"
+  },
+  {
+   "id": "491521",
+   "title": "RFC-012: In-House Model Serving Layer",
+   "space": "NexusFlow Engineering and Tech",
+   "spaceKey": "NXENG",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXENG/pages/491521/RFC-012+In-House+Model+Serving+Layer",
+   "owner": null,
+   "status": "IN DISCUSSION",
+   "updated": "2026-11-22T08:10:56.000Z"
+  },
+  {
+   "id": "66323",
+   "title": "Technical Design: Atlas Orchestration and Model Routing",
+   "space": "NexusFlow Engineering and Tech",
+   "spaceKey": "NXENG",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXENG/pages/66323/Technical+Design+Atlas+Orchestration+and+Model+Routing",
+   "owner": null,
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:10:47.000Z"
+  },
+  {
+   "id": "294954",
+   "title": "PRD: Project Pulse, Proactive Outreach",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/294954/PRD+Project+Pulse+Proactive+Outreach",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:10:46.000Z"
+  },
+  {
+   "id": "196864",
+   "title": "PRD: Project Global, European Expansion",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/196864/PRD+Project+Global+European+Expansion",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:10:45.000Z"
+  },
+  {
+   "id": "196887",
+   "title": "Product Roadmap FY2027",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/196887/Product+Roadmap+FY2027",
+   "owner": "Arjun Mehta, VP Product",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:10:23.000Z"
+  },
+  {
+   "id": "393242",
+   "title": "PRD: Project Trust, Accuracy, Evaluation and Monitoring",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/393242/PRD+Project+Trust+Accuracy+Evaluation+and+Monitoring",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:10:02.000Z"
+  },
+  {
+   "id": "196839",
+   "title": "PRD: Project CostDown, AI Infrastructure Cost Reduction",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/196839/PRD+Project+CostDown+AI+Infrastructure+Cost+Reduction",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:10:01.000Z"
+  },
+  {
+   "id": "426018",
+   "title": "PRD: Project Vector, Retrieval and Knowledge Engine",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/426018/PRD+Project+Vector+Retrieval+and+Knowledge+Engine",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:10:00.000Z"
+  },
+  {
+   "id": "66086",
+   "title": "PRD: Project Horizon, Enterprise Readiness",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/66086/PRD+Project+Horizon+Enterprise+Readiness",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:09:41.000Z"
+  },
+  {
+   "id": "425997",
+   "title": "PRD: Project Voice, Voice-Based Support",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/425997/PRD+Project+Voice+Voice-Based+Support",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:09:40.000Z"
+  },
+  {
+   "id": "393217",
+   "title": "PRD: Project Atlas, AI Customer Support Agent v2",
+   "space": "NexusFlow Product",
+   "spaceKey": "NXPROD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXPROD/pages/393217/PRD+Project+Atlas+AI+Customer+Support+Agent+v2",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:09:39.000Z"
+  },
+  {
+   "id": "294987",
+   "title": "ADR-003: Primary LLM Provider for Atlas",
+   "space": "NexusFlow Engineering and Tech",
+   "spaceKey": "NXENG",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXENG/pages/294987/ADR-003+Primary+LLM+Provider+for+Atlas",
+   "owner": null,
+   "status": "ACCEPTED",
+   "updated": "2026-11-22T08:09:15.000Z"
+  },
+  {
+   "id": "197338",
+   "title": "Leadership Offsite Notes, July 2026",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/197338/Leadership+Offsite+Notes+July+2026",
+   "owner": "Hannah Wright, Chief of Staff",
+   "status": "FINAL",
+   "updated": "2026-11-22T08:08:49.000Z"
+  },
+  {
+   "id": "295150",
+   "title": "Company Risk Register",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/295150/Company+Risk+Register",
+   "owner": "Tom Hendricks, Chief Operating Officer",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:08:19.000Z"
+  },
+  {
+   "id": "295133",
+   "title": "Annual Planning Pre-read FY2027",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/295133/Annual+Planning+Pre-read+FY2027",
+   "owner": "Hannah Wright, Chief of Staff",
+   "status": "FINAL",
+   "updated": "2026-11-22T08:08:18.000Z"
+  },
+  {
+   "id": "492061",
+   "title": "Staff Meeting Notes, September to November 2026",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/492061/Staff+Meeting+Notes+September+to+November+2026",
+   "owner": "Hannah Wright, Chief of Staff",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:07:51.000Z"
+  },
+  {
+   "id": "66714",
+   "title": "Board Deck Narrative, December 2026",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/66714/Board+Deck+Narrative+December+2026",
+   "owner": "Priya Raman, Chief Executive Officer",
+   "status": "DRAFT",
+   "updated": "2026-11-22T08:07:14.000Z"
+  },
+  {
+   "id": "393604",
+   "title": "FY2027 Company OKRs",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/393604/FY2027+Company+OKRs",
+   "owner": "Hannah Wright, Chief of Staff",
+   "status": "DRAFT",
+   "updated": "2026-11-22T08:07:00.000Z"
+  },
+  {
+   "id": "557057",
+   "title": "FY2027 Strategy Memo",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/pages/557057/FY2027+Strategy+Memo",
+   "owner": null,
+   "status": "FINAL",
+   "updated": "2026-11-22T08:06:43.000Z"
+  },
+  {
+   "id": "66693",
+   "title": "NexusFlow Leadership and Strategy Home",
+   "space": "NexusFlow Leadership and Strategy",
+   "spaceKey": "NXLEAD",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEAD/overview",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:06:27.000Z"
+  },
+  {
+   "id": "66498",
+   "title": "EU Launch Plan",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/66498/EU+Launch+Plan",
+   "owner": "Marc Dubois, Product Lead, Global",
+   "status": "DRAFT",
+   "updated": "2026-11-22T08:06:05.000Z"
+  },
+  {
+   "id": "197313",
+   "title": "Win/Loss Analysis H1 2026",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/197313/Win+Loss+Analysis+H1+2026",
+   "owner": "Jason Miller, VP Sales",
+   "status": "FINAL",
+   "updated": "2026-11-22T08:06:04.000Z"
+  },
+  {
+   "id": "295112",
+   "title": "Banking Vertical Plan",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/295112/Banking+Vertical+Plan",
+   "owner": "Jason Miller, VP Sales",
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:05:34.000Z"
+  },
+  {
+   "id": "197292",
+   "title": "Partner Strategy FY2027",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/197292/Partner+Strategy+FY2027",
+   "owner": "Aisha Khan, Head of Partnerships",
+   "status": "IN REVIEW",
+   "updated": "2026-11-22T08:05:15.000Z"
+  },
+  {
+   "id": "197273",
+   "title": "Battlecard: Salesforce Agentforce",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/197273/Battlecard+Salesforce+Agentforce",
+   "owner": "Jason Miller, VP Sales",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:04:49.000Z"
+  },
+  {
+   "id": "393587",
+   "title": "Battlecard: Orbitly",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/393587/Battlecard+Orbitly",
+   "owner": "Jason Miller, VP Sales",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:04:48.000Z"
+  },
+  {
+   "id": "492042",
+   "title": "Battlecard: Zentrik",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/492042/Battlecard+Zentrik",
+   "owner": "Jason Miller, VP Sales",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:04:23.000Z"
+  },
+  {
+   "id": "393562",
+   "title": "Enterprise GTM Plan FY2027",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/pages/393562/Enterprise+GTM+Plan+FY2027",
+   "owner": "Jason Miller, VP Sales",
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:04:06.000Z"
+  },
+  {
+   "id": "491956",
+   "title": "NexusFlow Go-to-Market Home",
+   "space": "NexusFlow Go-to-Market",
+   "spaceKey": "NXGTM",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXGTM/overview",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:03:36.000Z"
+  },
+  {
+   "id": "393545",
+   "title": "Pulse Outbound Consent Memo",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/393545/Pulse+Outbound+Consent+Memo",
+   "owner": null,
+   "status": "PAUSED",
+   "updated": "2026-11-22T08:03:08.000Z"
+  },
+  {
+   "id": "295091",
+   "title": "Regulatory Watch: Banking Rules for AI in Customer Service",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/295091/Regulatory+Watch+Banking+Rules+for+AI+in+Customer+Service",
+   "owner": "Sofia Brandt, General Counsel",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:03:07.000Z"
+  },
+  {
+   "id": "66467",
+   "title": "Contract Risk Summary: Key AI Vendors",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/66467/Contract+Risk+Summary+Key+AI+Vendors",
+   "owner": "Sofia Brandt, General Counsel",
+   "status": "FINAL",
+   "updated": "2026-11-22T08:02:42.000Z"
+  },
+  {
+   "id": "197256",
+   "title": "AI Usage Policy (Internal)",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/197256/AI+Usage+Policy+Internal",
+   "owner": null,
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:02:26.000Z"
+  },
+  {
+   "id": "393528",
+   "title": "Data Residency Policy",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/393528/Data+Residency+Policy",
+   "owner": null,
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:02:10.000Z"
+  },
+  {
+   "id": "66448",
+   "title": "SOC 2 Type II and ISO 27001 Certification Roadmap",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/66448/SOC+2+Type+II+and+ISO+27001+Certification+Roadmap",
+   "owner": "Elena Petrova, Head of Security",
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:01:56.000Z"
+  },
+  {
+   "id": "66431",
+   "title": "DPIA: Project Global Customer Data Processing",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/66431/DPIA+Project+Global+Customer+Data+Processing",
+   "owner": "Sofia Brandt, General Counsel",
+   "status": "IN REVIEW",
+   "updated": "2026-11-22T08:01:40.000Z"
+  },
+  {
+   "id": "66410",
+   "title": "EU AI Act Readiness Assessment",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/pages/66410/EU+AI+Act+Readiness+Assessment",
+   "owner": "Sofia Brandt, General Counsel",
+   "status": "APPROVED",
+   "updated": "2026-11-22T08:01:20.000Z"
+  },
+  {
+   "id": "393448",
+   "title": "NexusFlow Legal and Compliance Home",
+   "space": "NexusFlow Legal and Compliance",
+   "spaceKey": "NXLEGAL",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXLEGAL/overview",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T08:01:02.000Z"
+  },
+  {
+   "id": "393317",
+   "title": "New Joiner Onboarding Runbook",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/393317/New+Joiner+Onboarding+Runbook",
+   "owner": "Deepak Menon, Head of People",
+   "status": "LIVING",
+   "updated": "2026-11-22T08:00:45.000Z"
+  },
+  {
+   "id": "197235",
+   "title": "Hiring Plan FY2027",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/197235/Hiring+Plan+FY2027",
+   "owner": "Deepak Menon, Head of People",
+   "status": "IN REVIEW",
+   "updated": "2026-11-22T08:00:22.000Z"
+  },
+  {
+   "id": "295071",
+   "title": "Quarterly Operations Review Q3 2026",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/295071/Quarterly+Operations+Review+Q3+2026",
+   "owner": "Tom Hendricks, Chief Operating Officer",
+   "status": "FINAL",
+   "updated": "2026-11-22T08:00:21.000Z"
+  },
+  {
+   "id": "197216",
+   "title": "Business Continuity Plan",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/197216/Business+Continuity+Plan",
+   "owner": "Tom Hendricks, Chief Operating Officer",
+   "status": "APPROVED",
+   "updated": "2026-11-22T07:59:54.000Z"
+  },
+  {
+   "id": "491832",
+   "title": "Customer SLA Policy",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/491832/Customer+SLA+Policy",
+   "owner": "Tom Hendricks, Chief Operating Officer",
+   "status": "APPROVED",
+   "updated": "2026-11-22T07:59:37.000Z"
+  },
+  {
+   "id": "196967",
+   "title": "Vendor Spend Review H2 2026",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/196967/Vendor+Spend+Review+H2+2026",
+   "owner": "Rohan Gupta, FinOps Lead",
+   "status": "FINAL",
+   "updated": "2026-11-22T07:59:06.000Z"
+  },
+  {
+   "id": "295054",
+   "title": "BPO and Staffing Plan 2027",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/295054/BPO+and+Staffing+Plan+2027",
+   "owner": "Sunita Nair, Head of Support Operations",
+   "status": "IN REVIEW",
+   "updated": "2026-11-22T07:59:05.000Z"
+  },
+  {
+   "id": "295035",
+   "title": "Vendor Management Register",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/295035/Vendor+Management+Register",
+   "owner": "Tom Hendricks, Chief Operating Officer",
+   "status": "LIVING",
+   "updated": "2026-11-22T07:58:23.000Z"
+  },
+  {
+   "id": "491811",
+   "title": "Support Operations Plan FY2027",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/pages/491811/Support+Operations+Plan+FY2027",
+   "owner": "Sunita Nair, Head of Support Operations",
+   "status": "APPROVED",
+   "updated": "2026-11-22T07:58:05.000Z"
+  },
+  {
+   "id": "197100",
+   "title": "NexusFlow Operations Home",
+   "space": "NexusFlow Operations",
+   "spaceKey": "NXOPS",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXOPS/overview",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T07:57:51.000Z"
+  },
+  {
+   "id": "295016",
+   "title": "Fundraising and Runway Plan",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/295016/Fundraising+and+Runway+Plan",
+   "owner": "Meera Kulkarni, Chief Financial Officer",
+   "status": "DRAFT",
+   "updated": "2026-11-22T07:57:25.000Z"
+  },
+  {
+   "id": "393297",
+   "title": "Pricing Margin Analysis",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/393297/Pricing+Margin+Analysis",
+   "owner": "Rohan Gupta, FinOps Lead",
+   "status": "DRAFT",
+   "updated": "2026-11-22T07:57:07.000Z"
+  },
+  {
+   "id": "66389",
+   "title": "CostDown Business Case and Payback Analysis",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/66389/CostDown+Business+Case+and+Payback+Analysis",
+   "owner": "Rohan Gupta, FinOps Lead",
+   "status": "IN REVIEW",
+   "updated": "2026-11-22T07:56:12.000Z"
+  },
+  {
+   "id": "491794",
+   "title": "FX Exposure Note: INR Costs vs USD and EUR Revenue",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/491794/FX+Exposure+Note+INR+Costs+vs+USD+and+EUR+Revenue",
+   "owner": "Meera Kulkarni, Chief Financial Officer",
+   "status": "APPROVED",
+   "updated": "2026-11-22T07:55:43.000Z"
+  },
+  {
+   "id": "491773",
+   "title": "Board Finance Memo, November 2026",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/491773/Board+Finance+Memo+November+2026",
+   "owner": null,
+   "status": "FINAL",
+   "updated": "2026-11-22T07:55:12.000Z"
+  },
+  {
+   "id": "66356",
+   "title": "Gross Margin Model Narrative FY2027",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/66356/Gross+Margin+Model+Narrative+FY2027",
+   "owner": "Rohan Gupta, FinOps Lead",
+   "status": "APPROVED",
+   "updated": "2026-11-22T07:54:53.000Z"
+  },
+  {
+   "id": "196942",
+   "title": "FY2027 Budget Plan",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/pages/196942/FY2027+Budget+Plan",
+   "owner": "Meera Kulkarni, Chief Financial Officer",
+   "status": "IN REVIEW",
+   "updated": "2026-11-22T07:54:33.000Z"
+  },
+  {
+   "id": "491687",
+   "title": "NexusFlow Finance Home",
+   "space": "NexusFlow Finance",
+   "spaceKey": "NXFIN",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXFIN/overview",
+   "owner": null,
+   "status": null,
+   "updated": "2026-11-22T07:54:12.000Z"
+  },
+  {
+   "id": "196923",
+   "title": "Infrastructure Capacity Plan FY2027",
+   "space": "NexusFlow Engineering and Tech",
+   "spaceKey": "NXENG",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXENG/pages/196923/Infrastructure+Capacity+Plan+FY2027",
+   "owner": "Karthik Iyer, Head of Infrastructure",
+   "status": "APPROVED",
+   "updated": "2026-11-22T07:53:47.000Z"
+  },
+  {
+   "id": "491559",
+   "title": "Model Evaluation Report Q3 2026",
+   "space": "NexusFlow Engineering and Tech",
+   "spaceKey": "NXENG",
+   "url": "https://mediadotnet.atlassian.net/wiki/spaces/NXENG/pages/491559/Model+Evaluation+Report+Q3+2026",
+   "owner": "Ananya Rao, Product Lead, Trust",
+   "status": "FINAL",
+   "updated": "2026-11-22T07:53:15.000Z"
+  }
+ ],
+ "epics": [
+  {
+   "key": "KAN-1",
+   "name": "Atlas",
+   "summary": "Project Atlas, AI customer support agent v2",
+   "status": "To Do",
+   "owner": "Neha Joshi",
+   "milestone": "Atlas v2 GA",
+   "milestoneDate": "2027-02-15",
+   "prdPageId": "393217",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-1",
+   "shelved": false
+  },
+  {
+   "key": "KAN-2",
+   "name": "Voice",
+   "summary": "Project Voice, voice-based support",
+   "status": "To Do",
+   "owner": "Ravi Shankar",
+   "milestone": "Telecom beta",
+   "milestoneDate": "2027-03-31",
+   "prdPageId": "425997",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-2",
+   "shelved": false
+  },
+  {
+   "key": "KAN-3",
+   "name": "Horizon",
+   "summary": "Project Horizon, enterprise readiness",
+   "status": "To Do",
+   "owner": "Laura Chen",
+   "milestone": "Enterprise tier GA",
+   "milestoneDate": "2027-02-01",
+   "prdPageId": "66086",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-3",
+   "shelved": false
+  },
+  {
+   "key": "KAN-4",
+   "name": "Vector",
+   "summary": "Project Vector, retrieval and knowledge engine",
+   "status": "To Do",
+   "owner": "Vikram Desai",
+   "milestone": "Vector 2.0",
+   "milestoneDate": "2027-01-15",
+   "prdPageId": "426018",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-4",
+   "shelved": false
+  },
+  {
+   "key": "KAN-5",
+   "name": "CostDown",
+   "summary": "Project CostDown, AI infrastructure cost reduction",
+   "status": "To Do",
+   "owner": "Karthik Iyer",
+   "milestone": "Build gate",
+   "milestoneDate": "2027-01-15",
+   "prdPageId": "196839",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-5",
+   "shelved": false
+  },
+  {
+   "key": "KAN-6",
+   "name": "Trust",
+   "summary": "Project Trust, accuracy, evaluation and monitoring",
+   "status": "To Do",
+   "owner": "Ananya Rao",
+   "milestone": "Trust Console GA",
+   "milestoneDate": "2027-01-15",
+   "prdPageId": "393242",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-6",
+   "shelved": false
+  },
+  {
+   "key": "KAN-7",
+   "name": "Global",
+   "summary": "Project Global, European expansion",
+   "status": "To Do",
+   "owner": "Marc Dubois",
+   "milestone": "EU go/no-go",
+   "milestoneDate": "2027-03-01",
+   "prdPageId": "196864",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-7",
+   "shelved": false
+  },
+  {
+   "key": "KAN-8",
+   "name": "Pulse",
+   "summary": "Project Pulse, proactive outreach (shelved)",
+   "status": "Shelved",
+   "owner": "Ishaan Kapoor",
+   "milestone": "Shelved 18 Jun 2026",
+   "milestoneDate": null,
+   "prdPageId": "294954",
+   "url": "https://mediadotnet.atlassian.net/browse/KAN-8",
+   "shelved": true
+  }
+ ],
+ "decisions": [
+  {
+   "date": "2026-12-10",
+   "decision": "Approve FY2027 budget, hedge programme and Berlin entity",
+   "decider": "Board",
+   "epic": "COST, GLBL",
+   "dependsOn": "FY2027 Budget Plan"
+  },
+  {
+   "date": "2026-12-15",
+   "decision": "Approve FY2027 pricing and packaging",
+   "decider": "Priya, Meera, Jason",
+   "epic": "ATLAS",
+   "dependsOn": "Pricing proposal"
+  },
+  {
+   "date": "2027-01-15",
+   "decision": "CostDown build gate",
+   "decider": "Priya, Daniel, Meera",
+   "epic": "KAN-5",
+   "dependsOn": "API price check, eval gap"
+  },
+  {
+   "date": "2027-01-31",
+   "decision": "Deepgram renewal term (1 or 2 years)",
+   "decider": "Tom, Rohan",
+   "epic": "KAN-2",
+   "dependsOn": "Renewal quote"
+  },
+  {
+   "date": "2027-02-15",
+   "decision": "Series C close; Atlas v2 GA",
+   "decider": "Board; Daniel",
+   "epic": "KAN-1",
+   "dependsOn": "Term sheet; beta results"
+  },
+  {
+   "date": "2027-03-01",
+   "decision": "EU go/no-go",
+   "decider": "Priya",
+   "epic": "KAN-7",
+   "dependsOn": "Design partners, AI Act guidance"
+  },
+  {
+   "date": "2027-03-31",
+   "decision": "Pinecone renewal",
+   "decider": "Daniel, Rohan",
+   "epic": "KAN-4",
+   "dependsOn": "Vector store re-run"
+  }
+ ]
+}

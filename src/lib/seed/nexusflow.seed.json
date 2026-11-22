@@ -1,0 +1,285 @@
+{
+  "company": {
+    "name": "NexusFlow",
+    "fictional": true,
+    "website": "https://nexusflow.example",
+    "description": "AI-powered customer operations software for mid-market and enterprise companies.",
+    "products": [
+      {
+        "name": "Atlas",
+        "description": "AI support agent for chats and emails; retrieves customer-specific information and hands off when uncertain."
+      },
+      {
+        "name": "Analytics",
+        "description": "Analytics product."
+      },
+      {
+        "name": "Voice",
+        "description": "Voice agent in beta."
+      },
+      {
+        "name": "Vector",
+        "description": "Retrieval engine grounding answers in customer knowledge bases."
+      },
+      {
+        "name": "Trust",
+        "description": "Evaluation and monitoring tooling."
+      }
+    ],
+    "industries": [
+      "Banking",
+      "Retail",
+      "Telecom",
+      "Healthcare"
+    ],
+    "markets": [
+      "North America",
+      "Europe",
+      "India"
+    ],
+    "customers_approx": 160,
+    "atlas_customers": 41,
+    "mature_segments": [
+      "Retail",
+      "Telecom"
+    ],
+    "growth_target": "Banking",
+    "financials": {
+      "people": 220,
+      "people_fy2027_target": 265,
+      "arr_fy2026_usd_m": 38.0,
+      "arr_fy2027_target_usd_m": 52.0,
+      "revenue_fy2027_plan_usd_m": 45.1,
+      "gross_margin_fy2027_pct": 71,
+      "cash_usd_m": 41,
+      "runway_months_approx": 22,
+      "series_c_target_usd_m": 60,
+      "series_c_target_date": "2027-02-15",
+      "revenue_currency_mix": {
+        "USD": 0.91,
+        "EUR": 0.09
+      },
+      "engineering_support_cost_inr_crore_annual_approx": 88,
+      "fiscal_year": "January-December"
+    },
+    "pricing": {
+      "current": "Per seat",
+      "mid_market_from": "2027-02-01",
+      "mid_market_new": "Platform fee plus USD 0.90 per resolved conversation",
+      "enterprise": "Negotiated committed volumes",
+      "voice_beta_usd_per_minute": 0.12,
+      "largest_cost_after_people": "LLM inference"
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "name": "Expand enterprise adoption",
+        "project": "Horizon",
+        "details": [
+          "SOC 2 Type II",
+          "ISO 27001",
+          "SSO",
+          "Audit export"
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "Reduce AI inference and infrastructure costs",
+        "project": "CostDown",
+        "details": [
+          "Model routing",
+          "Potential in-house serving of an open-weight model"
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "Improve agent accuracy and reliability",
+        "project": "Trust"
+      },
+      {
+        "rank": 4,
+        "name": "Build differentiation through proprietary AI capabilities"
+      }
+    ],
+    "projects": [
+      {
+        "name": "Atlas",
+        "jira_epic": "KAN-1"
+      },
+      {
+        "name": "Voice",
+        "jira_epic": "KAN-2"
+      },
+      {
+        "name": "Horizon",
+        "jira_epic": "KAN-3"
+      },
+      {
+        "name": "Vector",
+        "jira_epic": "KAN-4"
+      },
+      {
+        "name": "CostDown",
+        "jira_epic": "KAN-5"
+      },
+      {
+        "name": "Trust",
+        "jira_epic": "KAN-6"
+      },
+      {
+        "name": "Global",
+        "jira_epic": "KAN-7",
+        "details": "EU expansion from Frankfurt; go/no-go 2027-03-01"
+      },
+      {
+        "name": "Pulse",
+        "jira_epic": "KAN-8",
+        "details": "Proactive outreach; shelved June 2026"
+      }
+    ],
+    "technology": [
+      "Python",
+      "TypeScript",
+      "AWS",
+      "EKS",
+      "Postgres"
+    ],
+    "aws_regions": [
+      "Mumbai",
+      "us-east-1",
+      "Frankfurt (from 2027)"
+    ],
+    "vendors": [
+      {
+        "name": "OpenAI",
+        "role": "Primary LLM provider"
+      },
+      {
+        "name": "Anthropic",
+        "role": "LLM failover and evaluation judge"
+      },
+      {
+        "name": "Deepgram",
+        "role": "Speech recognition"
+      },
+      {
+        "name": "ElevenLabs",
+        "role": "Text-to-speech"
+      },
+      {
+        "name": "Pinecone",
+        "role": "Vector search"
+      },
+      {
+        "name": "Sutra BPO",
+        "role": "Tier-1 support staff"
+      }
+    ],
+    "leadership": [
+      {
+        "name": "Priya Raman",
+        "role": "CEO"
+      },
+      {
+        "name": "Daniel Okafor",
+        "role": "CTO"
+      },
+      {
+        "name": "Meera Kulkarni",
+        "role": "CFO"
+      },
+      {
+        "name": "Tom Hendricks",
+        "role": "COO"
+      },
+      {
+        "name": "Sofia Brandt",
+        "role": "General Counsel"
+      },
+      {
+        "name": "Arjun Mehta",
+        "role": "VP Product"
+      },
+      {
+        "name": "Jason Miller",
+        "role": "VP Sales"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Zentrik",
+        "positioning": "Mid-market banking; per-seat pricing"
+      },
+      {
+        "name": "Orbitly",
+        "positioning": "Strong on evaluation; short on funding"
+      },
+      {
+        "name": "Salesforce Agentforce",
+        "positioning": "Large suite competitor"
+      },
+      {
+        "name": "Zendesk",
+        "positioning": "Large suite competitor"
+      }
+    ]
+  },
+  "demo_scenarios": [
+    {
+      "title": "Cloud provider lowers AI inference prices",
+      "possible_links": [
+        "CostDown",
+        "Atlas",
+        "FY2027 gross margin plan"
+      ],
+      "classification": "For You if evidence supports a material NexusFlow connection"
+    },
+    {
+      "title": "INR/USD exchange-rate movement",
+      "possible_links": [
+        "Engineering and support cost base",
+        "CFO financial exposure"
+      ],
+      "classification": "For You only with a grounded exposure analysis"
+    },
+    {
+      "title": "EU AI regulation development",
+      "possible_links": [
+        "Global",
+        "Horizon",
+        "Enterprise compliance"
+      ],
+      "classification": "For You if applicable to NexusFlow's planned EU operations"
+    },
+    {
+      "title": "Zentrik changes pricing",
+      "possible_links": [
+        "1 Feb 2027 pricing transition",
+        "Banking growth target"
+      ],
+      "classification": "For You if competitor pricing is verified"
+    },
+    {
+      "title": "New open-weight model release",
+      "possible_links": [
+        "CostDown",
+        "Proprietary AI capabilities"
+      ],
+      "classification": "Explore by default; For You if it materially challenges an active assumption"
+    },
+    {
+      "title": "New AI evaluation technology",
+      "possible_links": [
+        "Trust",
+        "Atlas reliability"
+      ],
+      "classification": "Explore by default; For You if directly relevant to an active initiative"
+    }
+  ],
+  "notes": [
+    "Fictional company; all internal planning numbers are illustrative.",
+    "Do not fabricate precise financial impacts from incomplete information.",
+    "Keep event location separate from affected business markets.",
+    "Distinguish verified facts from AI interpretations and recommendations."
+  ]
+}

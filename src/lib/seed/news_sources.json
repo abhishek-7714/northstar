@@ -1,0 +1,1995 @@
+[
+  {
+    "id": "ft",
+    "name": "Financial Times",
+    "category": "Global business and finance",
+    "url": "https://www.ft.com",
+    "access": "rss_headlines",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Competition and go-to-market",
+      "Financial exposure",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Headlines and links only; full text needs a licence"
+  },
+  {
+    "id": "wsj",
+    "name": "The Wall Street Journal",
+    "category": "Global business and finance",
+    "url": "https://www.wsj.com",
+    "access": "rss_headlines",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Headlines and links only"
+  },
+  {
+    "id": "bloomberg",
+    "name": "Bloomberg",
+    "category": "Global business and finance",
+    "url": "https://www.bloomberg.com",
+    "access": "licensed",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Terminal or licensed feed; reach headlines through aggregators in the prototype"
+  },
+  {
+    "id": "reuters",
+    "name": "Reuters",
+    "category": "Global business and finance",
+    "url": "https://www.reuters.com",
+    "access": "licensed",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P2",
+    "notes": "No public RSS; licensed API, or headlines through GDELT and Google News"
+  },
+  {
+    "id": "economist",
+    "name": "The Economist",
+    "category": "Global business and finance",
+    "url": "https://www.economist.com",
+    "access": "rss_headlines",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Regulation and compliance",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "cnbc",
+    "name": "CNBC",
+    "category": "Global business and finance",
+    "url": "https://www.cnbc.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "forbes",
+    "name": "Forbes",
+    "category": "Global business and finance",
+    "url": "https://www.forbes.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "fortune",
+    "name": "Fortune",
+    "category": "Global business and finance",
+    "url": "https://fortune.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "businessinsider",
+    "name": "Business Insider",
+    "category": "Global business and finance",
+    "url": "https://www.businessinsider.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "axios",
+    "name": "Axios (Pro Rata, AI+)",
+    "category": "Global business and finance",
+    "url": "https://www.axios.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "et_top",
+    "name": "The Economic Times: top stories",
+    "category": "India business and finance",
+    "url": "https://economictimes.indiatimes.com",
+    "access": "rss",
+    "feed_url": "https://economictimes.indiatimes.com/rssfeedstopstories.cms",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "et_tech",
+    "name": "The Economic Times: Tech",
+    "category": "India business and finance",
+    "url": "https://economictimes.indiatimes.com/tech",
+    "access": "rss",
+    "feed_url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CTO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "et_industry",
+    "name": "The Economic Times: Industry",
+    "category": "India business and finance",
+    "url": "https://economictimes.indiatimes.com/industry",
+    "access": "rss",
+    "feed_url": "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "et_markets",
+    "name": "The Economic Times: Markets (forex, bonds)",
+    "category": "India business and finance",
+    "url": "https://economictimes.indiatimes.com/markets",
+    "access": "rss",
+    "feed_url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "et_banking",
+    "name": "The Economic Times: Banking and finance industry",
+    "category": "India business and finance",
+    "url": "https://economictimes.indiatimes.com/industry/banking/finance",
+    "access": "rss",
+    "feed_url": "https://economictimes.indiatimes.com/industry/banking/finance/rssfeeds/13358259.cms",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Banking is a NexusFlow customer industry"
+  },
+  {
+    "id": "etcio",
+    "name": "ETCIO",
+    "category": "India business and finance",
+    "url": "https://cio.economictimes.indiatimes.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "ettelecom",
+    "name": "ETTelecom",
+    "category": "India business and finance",
+    "url": "https://telecom.economictimes.indiatimes.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Telecom is a NexusFlow customer industry"
+  },
+  {
+    "id": "etretail",
+    "name": "ETRetail",
+    "category": "India business and finance",
+    "url": "https://retail.economictimes.indiatimes.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Retail is a NexusFlow customer industry"
+  },
+  {
+    "id": "mint",
+    "name": "Mint (Livemint)",
+    "category": "India business and finance",
+    "url": "https://www.livemint.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "bs",
+    "name": "Business Standard",
+    "category": "India business and finance",
+    "url": "https://www.business-standard.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "moneycontrol",
+    "name": "Moneycontrol",
+    "category": "India business and finance",
+    "url": "https://www.moneycontrol.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "bline",
+    "name": "The Hindu BusinessLine",
+    "category": "India business and finance",
+    "url": "https://www.thehindubusinessline.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Regulation and compliance",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "fe",
+    "name": "Financial Express",
+    "category": "India business and finance",
+    "url": "https://www.financialexpress.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Financial exposure",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "inc42",
+    "name": "Inc42",
+    "category": "India business and finance",
+    "url": "https://inc42.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Indian startups and funding"
+  },
+  {
+    "id": "yourstory",
+    "name": "YourStory",
+    "category": "India business and finance",
+    "url": "https://yourstory.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CEO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "entrackr",
+    "name": "Entrackr",
+    "category": "India business and finance",
+    "url": "https://entrackr.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Funding and financials of Indian startups"
+  },
+  {
+    "id": "theken",
+    "name": "The Ken",
+    "category": "India business and finance",
+    "url": "https://the-ken.com",
+    "access": "rss_headlines",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "medianama",
+    "name": "MediaNama",
+    "category": "India business and finance",
+    "url": "https://www.medianama.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel",
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Indian tech policy and data protection"
+  },
+  {
+    "id": "techcrunch",
+    "name": "TechCrunch",
+    "category": "Technology and startups",
+    "url": "https://techcrunch.com",
+    "access": "rss",
+    "feed_url": "https://techcrunch.com/feed/",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CEO",
+      "CTO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "verge",
+    "name": "The Verge",
+    "category": "Technology and startups",
+    "url": "https://www.theverge.com",
+    "access": "rss",
+    "feed_url": "https://www.theverge.com/rss/index.xml",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "ars",
+    "name": "Ars Technica",
+    "category": "Technology and startups",
+    "url": "https://arstechnica.com",
+    "access": "rss",
+    "feed_url": "https://feeds.arstechnica.com/arstechnica/index",
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Cost of delivery",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "wired",
+    "name": "Wired",
+    "category": "Technology and startups",
+    "url": "https://www.wired.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Regulation and compliance",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO",
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "venturebeat",
+    "name": "VentureBeat (AI)",
+    "category": "Technology and startups",
+    "url": "https://venturebeat.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Cost of delivery",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "theinformation",
+    "name": "The Information",
+    "category": "Technology and startups",
+    "url": "https://www.theinformation.com",
+    "access": "rss_headlines",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "mittr",
+    "name": "MIT Technology Review",
+    "category": "Technology and startups",
+    "url": "https://www.technologyreview.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Cost of delivery",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "zdnet",
+    "name": "ZDNET",
+    "category": "Technology and startups",
+    "url": "https://www.zdnet.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Cost of delivery",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "register",
+    "name": "The Register",
+    "category": "Technology and startups",
+    "url": "https://www.theregister.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Cost of delivery",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Strong on cloud pricing and outages"
+  },
+  {
+    "id": "siliconangle",
+    "name": "SiliconANGLE",
+    "category": "Technology and startups",
+    "url": "https://siliconangle.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "geekwire",
+    "name": "GeekWire",
+    "category": "Technology and startups",
+    "url": "https://www.geekwire.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Close coverage of AWS and Microsoft"
+  },
+  {
+    "id": "semafor_tech",
+    "name": "Semafor Technology",
+    "category": "Technology and startups",
+    "url": "https://www.semafor.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "CEO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "hn",
+    "name": "Hacker News",
+    "category": "Community and discovery",
+    "url": "https://news.ycombinator.com",
+    "access": "api",
+    "feed_url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+    "paywall": false,
+    "source_type": "community",
+    "impact_areas": [
+      "Cost of delivery",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Official Firebase API; also showstories for new tools in Explore"
+  },
+  {
+    "id": "producthunt",
+    "name": "Product Hunt",
+    "category": "Community and discovery",
+    "url": "https://www.producthunt.com",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "community",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO",
+      "CEO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "New tools for Explore; GraphQL API needs a token"
+  },
+  {
+    "id": "github_trending",
+    "name": "GitHub Trending",
+    "category": "Community and discovery",
+    "url": "https://github.com/trending",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "community",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "New open-source models and tools"
+  },
+  {
+    "id": "hf_papers",
+    "name": "Hugging Face Daily Papers",
+    "category": "Community and discovery",
+    "url": "https://huggingface.co/papers",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "research",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "arxiv",
+    "name": "arXiv cs.CL and cs.AI",
+    "category": "Community and discovery",
+    "url": "https://arxiv.org",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "research",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Use for evaluation and model research; high volume, filter hard"
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI news",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://openai.com/news",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO",
+      "CEO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Pricing pages watched separately"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic news",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://www.anthropic.com/news",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO",
+      "CEO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "google_ai",
+    "name": "Google AI and DeepMind blogs",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://blog.google/technology/ai",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "meta_ai",
+    "name": "Meta AI blog",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://ai.meta.com/blog",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Open-weight model releases"
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral AI news",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://mistral.ai/news",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "hf_blog",
+    "name": "Hugging Face blog",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://huggingface.co/blog",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA newsroom and blog",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://nvidianews.nvidia.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "GPU supply and pricing drive inference cost"
+  },
+  {
+    "id": "speech_vendors",
+    "name": "Deepgram and ElevenLabs changelogs",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://deepgram.com/changelog",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Project Voice dependencies"
+  },
+  {
+    "id": "vector_vendors",
+    "name": "Pinecone blog and release notes",
+    "category": "AI labs and model vendors (primary)",
+    "url": "https://www.pinecone.io/blog",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Project Vector dependency"
+  },
+  {
+    "id": "pricing_pages",
+    "name": "Model and cloud pricing pages",
+    "category": "AI labs and model vendors (primary)",
+    "url": "(per vendor)",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CTO",
+      "CFO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Diff the pricing pages of every vendor in the company profile; a price change is the strongest single signal for CostDown"
+  },
+  {
+    "id": "aws_whatsnew",
+    "name": "AWS What's New",
+    "category": "Cloud providers (primary)",
+    "url": "https://aws.amazon.com/new/",
+    "access": "rss",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO",
+      "CFO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "aws_blog",
+    "name": "AWS News Blog",
+    "category": "Cloud providers (primary)",
+    "url": "https://aws.amazon.com/blogs/aws/",
+    "access": "rss",
+    "feed_url": "https://aws.amazon.com/blogs/aws/feed/",
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P0",
+    "notes": ""
+  },
+  {
+    "id": "aws_ml",
+    "name": "AWS Machine Learning Blog",
+    "category": "Cloud providers (primary)",
+    "url": "https://aws.amazon.com/blogs/machine-learning/",
+    "access": "rss",
+    "feed_url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "gcp",
+    "name": "Google Cloud blog",
+    "category": "Cloud providers (primary)",
+    "url": "https://cloud.google.com/blog",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "azure",
+    "name": "Azure updates and blog",
+    "category": "Cloud providers (primary)",
+    "url": "https://azure.microsoft.com/updates",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CTO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "cxtoday",
+    "name": "CX Today",
+    "category": "Enterprise software and CX industry",
+    "url": "https://www.cxtoday.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Closest trade press to NexusFlow's market"
+  },
+  {
+    "id": "cmswire",
+    "name": "CMSWire",
+    "category": "Enterprise software and CX industry",
+    "url": "https://www.cmswire.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "saastr",
+    "name": "SaaStr",
+    "category": "Enterprise software and CX industry",
+    "url": "https://www.saastr.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "SaaS pricing and metrics benchmarks"
+  },
+  {
+    "id": "diginomica",
+    "name": "diginomica",
+    "category": "Enterprise software and CX industry",
+    "url": "https://diginomica.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "CTO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "gartner",
+    "name": "Gartner newsroom",
+    "category": "Enterprise software and CX industry",
+    "url": "https://www.gartner.com/en/newsroom",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "analyst",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Forecasts and Magic Quadrant announcements"
+  },
+  {
+    "id": "forrester",
+    "name": "Forrester blogs",
+    "category": "Enterprise software and CX industry",
+    "url": "https://www.forrester.com/blogs",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "analyst",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "idc",
+    "name": "IDC press releases",
+    "category": "Enterprise software and CX industry",
+    "url": "https://www.idc.com",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "analyst",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "finextra",
+    "name": "Finextra",
+    "category": "Customer industries",
+    "url": "https://www.finextra.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Banking and fintech"
+  },
+  {
+    "id": "americanbanker",
+    "name": "American Banker",
+    "category": "Customer industries",
+    "url": "https://www.americanbanker.com",
+    "access": "rss_headlines",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "bankingdive",
+    "name": "Banking Dive",
+    "category": "Customer industries",
+    "url": "https://www.bankingdive.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "retaildive",
+    "name": "Retail Dive",
+    "category": "Customer industries",
+    "url": "https://www.retaildive.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "hcitnews",
+    "name": "Healthcare IT News",
+    "category": "Customer industries",
+    "url": "https://www.healthcareitnews.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing",
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "lightreading",
+    "name": "Light Reading",
+    "category": "Customer industries",
+    "url": "https://www.lightreading.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Telecom"
+  },
+  {
+    "id": "eu_press",
+    "name": "European Commission Press Corner",
+    "category": "Regulation and policy (primary)",
+    "url": "https://ec.europa.eu/commission/presscorner",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel",
+      "CEO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "AI Act, data and digital rules"
+  },
+  {
+    "id": "eurlex",
+    "name": "EUR-Lex / Official Journal of the EU",
+    "category": "Regulation and policy (primary)",
+    "url": "https://eur-lex.europa.eu",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Final legal texts"
+  },
+  {
+    "id": "edpb",
+    "name": "European Data Protection Board",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.edpb.europa.eu",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "ico",
+    "name": "UK Information Commissioner's Office",
+    "category": "Regulation and policy (primary)",
+    "url": "https://ico.org.uk",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "ftc",
+    "name": "US Federal Trade Commission",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.ftc.gov/news-events",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": "AI and consumer protection enforcement"
+  },
+  {
+    "id": "nist",
+    "name": "NIST AI",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.nist.gov/artificial-intelligence",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel",
+      "CTO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "fedreg",
+    "name": "US Federal Register",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.federalregister.gov",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "meity",
+    "name": "India MeitY",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.meity.gov.in",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": "DPDP Act rules and AI governance"
+  },
+  {
+    "id": "rbi",
+    "name": "Reserve Bank of India",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.rbi.org.in",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "regulator",
+    "impact_areas": [
+      "Regulation and compliance",
+      "Financial exposure"
+    ],
+    "roles": [
+      "General Counsel",
+      "CFO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Press releases, notifications for banks using AI in customer service, and the reference rate"
+  },
+  {
+    "id": "iapp",
+    "name": "IAPP Daily Dashboard",
+    "category": "Regulation and policy (primary)",
+    "url": "https://iapp.org/news",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Privacy and AI governance news"
+  },
+  {
+    "id": "euractiv",
+    "name": "Euractiv (Tech)",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.euractiv.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "politico_eu",
+    "name": "Politico Europe (Tech)",
+    "category": "Regulation and policy (primary)",
+    "url": "https://www.politico.eu",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Regulation and compliance"
+    ],
+    "roles": [
+      "General Counsel",
+      "CEO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "rbi_fx",
+    "name": "RBI reference rate",
+    "category": "Macro, currency and rates (data)",
+    "url": "https://www.rbi.org.in",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "INR against USD and EUR, against the company's currency split"
+  },
+  {
+    "id": "ecb",
+    "name": "European Central Bank (reference rates and press)",
+    "category": "Macro, currency and rates (data)",
+    "url": "https://www.ecb.europa.eu",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Daily euro reference rates published as XML"
+  },
+  {
+    "id": "fed",
+    "name": "US Federal Reserve press releases",
+    "category": "Macro, currency and rates (data)",
+    "url": "https://www.federalreserve.gov",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Rates and funding climate"
+  },
+  {
+    "id": "fred",
+    "name": "FRED (St. Louis Fed)",
+    "category": "Macro, currency and rates (data)",
+    "url": "https://fred.stlouisfed.org",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Free API key; historical series"
+  },
+  {
+    "id": "edgar",
+    "name": "SEC EDGAR filings",
+    "category": "Company filings and announcements (primary)",
+    "url": "https://www.sec.gov/edgar",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "8-K and 10-Q for public competitors and vendors; set a User-Agent as SEC requires"
+  },
+  {
+    "id": "nse_bse",
+    "name": "NSE and BSE corporate announcements",
+    "category": "Company filings and announcements (primary)",
+    "url": "https://www.nseindia.com",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "prnewswire",
+    "name": "PR Newswire",
+    "category": "Company filings and announcements (primary)",
+    "url": "https://www.prnewswire.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "Head of sales",
+      "CEO"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Competitor launches and partnerships"
+  },
+  {
+    "id": "businesswire",
+    "name": "Business Wire",
+    "category": "Company filings and announcements (primary)",
+    "url": "https://www.businesswire.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "Head of sales",
+      "CEO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "globenewswire",
+    "name": "GlobeNewswire",
+    "category": "Company filings and announcements (primary)",
+    "url": "https://www.globenewswire.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Competition and go-to-market"
+    ],
+    "roles": [
+      "Head of sales"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "competitor_sites",
+    "name": "Competitor newsrooms and pricing pages",
+    "category": "Company filings and announcements (primary)",
+    "url": "(per competitor)",
+    "access": "page_watch",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "primary",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "Head of sales"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Every competitor in the company profile"
+  },
+  {
+    "id": "crunchbase",
+    "name": "Crunchbase News",
+    "category": "Funding and market data",
+    "url": "https://news.crunchbase.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P1",
+    "notes": ""
+  },
+  {
+    "id": "pitchbook",
+    "name": "PitchBook News",
+    "category": "Funding and market data",
+    "url": "https://pitchbook.com/news",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "vccircle",
+    "name": "VCCircle",
+    "category": "Funding and market data",
+    "url": "https://www.vccircle.com",
+    "access": "rss",
+    "feed_url": null,
+    "paywall": true,
+    "source_type": "news",
+    "impact_areas": [
+      "Competition and go-to-market",
+      "Financial exposure"
+    ],
+    "roles": [
+      "CEO",
+      "CFO"
+    ],
+    "prototype_priority": "P2",
+    "notes": ""
+  },
+  {
+    "id": "gdelt",
+    "name": "GDELT DOC 2.0 and GEO 2.0",
+    "category": "Aggregators and news APIs",
+    "url": "https://www.gdeltproject.org",
+    "access": "api",
+    "feed_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "paywall": false,
+    "source_type": "aggregator",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P0",
+    "notes": "Free, no key, 65 languages, source country and tone; gives the globe its locations. Keep to about one request every 5 seconds"
+  },
+  {
+    "id": "googlenews",
+    "name": "Google News RSS search",
+    "category": "Aggregators and news APIs",
+    "url": "https://news.google.com",
+    "access": "rss",
+    "feed_url": "https://news.google.com/rss/search?q=QUERY",
+    "paywall": false,
+    "source_type": "aggregator",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing",
+      "Cost of delivery"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P0",
+    "notes": "One query per competitor, vendor and regulation; prototype use only, check terms before production"
+  },
+  {
+    "id": "newsapi",
+    "name": "NewsAPI.org",
+    "category": "Aggregators and news APIs",
+    "url": "https://newsapi.org",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "aggregator",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P1",
+    "notes": "Free developer tier is delayed and non-commercial"
+  },
+  {
+    "id": "eventregistry",
+    "name": "NewsAPI.ai (Event Registry)",
+    "category": "Aggregators and news APIs",
+    "url": "https://newsapi.ai",
+    "access": "api",
+    "feed_url": null,
+    "paywall": false,
+    "source_type": "aggregator",
+    "impact_areas": [
+      "Financial exposure",
+      "Competition and go-to-market",
+      "Regulation and compliance",
+      "Revenue and pricing"
+    ],
+    "roles": [
+      "CEO",
+      "CFO",
+      "CTO",
+      "Head of sales",
+      "General Counsel"
+    ],
+    "prototype_priority": "P2",
+    "notes": "Paid; already clusters articles into events with locations"
+  }
+]

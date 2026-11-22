@@ -1,0 +1,58 @@
+{
+  "_note": "Source configuration. Kept separate from ingestion logic. Every RSS URL below was fetched and parsed successfully on 22 Nov 2026; feeds that failed (venturebeat 429, edpb 503, ftc 404, zendesk 404, reuters 401, azure empty) are deliberately not listed. Only headline, short summary, link, publisher and time are stored; no full text is scraped and no paywall is bypassed.",
+  "gdelt": {
+    "id": "gdelt",
+    "name": "GDELT DOC 2.0",
+    "enabled": true,
+    "maxRecordsPerQuery": 75,
+    "minIntervalMs": 5500,
+    "queries": [
+      { "id": "llm-pricing", "q": "(OpenAI OR Anthropic OR Gemini OR Mistral) (pricing OR \"price cut\" OR \"price cuts\" OR \"cuts prices\") sourcelang:english", "topic": "AI & models" },
+      { "id": "ai-regulation", "q": "(\"AI Act\" OR \"AI regulation\") (guidelines OR guidance OR enforcement OR delay) sourcelang:english", "topic": "Regulation" },
+      { "id": "cx-competitors", "q": "(Zentrik OR Agentforce OR Zendesk OR Intercom OR Orbitly) (pricing OR launch OR acquires) sourcelang:english", "topic": "Competitors" },
+      { "id": "open-weight", "q": "(\"open-weight\" OR \"open weights\" OR \"open-source model\") sourcelang:english", "topic": "AI & models" },
+      { "id": "inr", "q": "(rupee OR \"USD/INR\") (RBI OR dollar) sourcelang:english", "topic": "Macro & currency" },
+      { "id": "bank-ai", "q": "(\"model risk\" OR \"third-party risk\" OR \"vendor risk\") (AI OR \"artificial intelligence\") banks sourcelang:english", "topic": "Security & compliance" },
+      { "id": "inference-infra", "q": "(\"AI inference\" OR \"inference chips\" OR \"GPU pricing\") (AWS OR cloud) sourcelang:english", "topic": "Cloud & infrastructure" }
+    ]
+  },
+  "eventRegistry": {
+    "id": "eventregistry",
+    "name": "Event Registry (NewsAPI.ai)",
+    "enabled": true,
+    "requiresEnv": "EVENT_REGISTRY_API_KEY",
+    "keywords": ["OpenAI pricing", "AI customer support agents", "EU AI Act", "Zentrik", "open-weight model"]
+  },
+  "rss": [
+    { "id": "openai-news", "name": "OpenAI news", "url": "https://openai.com/news/rss.xml", "category": "AI & models", "publisher": "OpenAI", "sourceType": "primary", "reliability": 0.95, "region": "North America", "defaultLocation": { "place": "San Francisco", "country": "United States of America", "lat": 37.77, "lng": -122.42 }, "maxItems": 40 },
+    { "id": "google-ai", "name": "Google AI blog", "url": "https://blog.google/technology/ai/rss/", "category": "AI & models", "publisher": "Google", "sourceType": "primary", "reliability": 0.9, "region": "North America", "defaultLocation": { "place": "Mountain View", "country": "United States of America", "lat": 37.39, "lng": -122.08 } },
+    { "id": "mit-tr-ai", "name": "MIT Technology Review: AI", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed", "category": "AI & models", "publisher": "MIT Technology Review", "sourceType": "news", "reliability": 0.85, "region": "North America" },
+    { "id": "techcrunch-ai", "name": "TechCrunch: AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "category": "AI & models", "publisher": "TechCrunch", "sourceType": "news", "reliability": 0.75, "region": "North America" },
+    { "id": "verge", "name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "category": "Tools & productivity", "publisher": "The Verge", "sourceType": "news", "reliability": 0.75, "region": "North America" },
+    { "id": "ars", "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index", "category": "Tools & productivity", "publisher": "Ars Technica", "sourceType": "news", "reliability": 0.8, "region": "North America" },
+    { "id": "hf-blog", "name": "Hugging Face blog", "url": "https://huggingface.co/blog/feed.xml", "category": "Research", "publisher": "Hugging Face", "sourceType": "primary", "reliability": 0.8, "region": "Europe", "maxItems": 30 },
+    { "id": "aws-whatsnew", "name": "AWS What's New", "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/", "category": "Cloud & infrastructure", "publisher": "Amazon Web Services", "sourceType": "primary", "reliability": 0.95, "region": "North America", "maxItems": 40 },
+    { "id": "aws-blog", "name": "AWS News Blog", "url": "https://aws.amazon.com/blogs/aws/feed/", "category": "Cloud & infrastructure", "publisher": "Amazon Web Services", "sourceType": "primary", "reliability": 0.95, "region": "North America" },
+    { "id": "gcp-blog", "name": "Google Cloud blog", "url": "https://cloudblog.withgoogle.com/rss/", "category": "Cloud & infrastructure", "publisher": "Google Cloud", "sourceType": "primary", "reliability": 0.9, "region": "North America" },
+    { "id": "cxtoday", "name": "CX Today", "url": "https://www.cxtoday.com/feed/", "category": "Competitors", "publisher": "CX Today", "sourceType": "news", "reliability": 0.7, "region": "Europe" },
+    { "id": "saastr", "name": "SaaStr", "url": "https://www.saastr.com/feed/", "category": "Markets", "publisher": "SaaStr", "sourceType": "analyst", "reliability": 0.65, "region": "North America" },
+    { "id": "salesforce-news", "name": "Salesforce newsroom", "url": "https://www.salesforce.com/news/feed/", "category": "Competitors", "publisher": "Salesforce", "sourceType": "primary", "reliability": 0.9, "region": "North America", "defaultLocation": { "place": "San Francisco", "country": "United States of America", "lat": 37.77, "lng": -122.42 } },
+    { "id": "krebs", "name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "category": "Security & compliance", "publisher": "Krebs on Security", "sourceType": "news", "reliability": 0.85, "region": "North America" },
+    { "id": "thehackernews", "name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews", "category": "Security & compliance", "publisher": "The Hacker News", "sourceType": "news", "reliability": 0.65, "region": "North America" },
+    { "id": "bleeping", "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "category": "Security & compliance", "publisher": "BleepingComputer", "sourceType": "news", "reliability": 0.75, "region": "North America" },
+    { "id": "cnbc", "name": "CNBC: Technology and markets", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "category": "Markets", "publisher": "CNBC", "sourceType": "news", "reliability": 0.8, "region": "North America" },
+    { "id": "rbi-press", "name": "Reserve Bank of India press releases", "url": "https://www.rbi.org.in/pressreleases_rss.xml", "category": "Macro & currency", "publisher": "Reserve Bank of India", "sourceType": "regulator", "reliability": 0.98, "region": "India", "defaultLocation": { "place": "Mumbai", "country": "India", "lat": 19.08, "lng": 72.88 } },
+    { "id": "ecb-press", "name": "European Central Bank press", "url": "https://www.ecb.europa.eu/rss/press.html", "category": "Macro & currency", "publisher": "European Central Bank", "sourceType": "regulator", "reliability": 0.98, "region": "Europe", "defaultLocation": { "place": "Frankfurt", "country": "Germany", "lat": 50.11, "lng": 8.68 } },
+    { "id": "fed-press", "name": "US Federal Reserve press releases", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "category": "Macro & currency", "publisher": "US Federal Reserve", "sourceType": "regulator", "reliability": 0.98, "region": "North America", "defaultLocation": { "place": "Washington, D.C.", "country": "United States of America", "lat": 38.9, "lng": -77.04 } },
+    { "id": "et-tech", "name": "The Economic Times: Tech", "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms", "category": "Tools & productivity", "publisher": "The Economic Times", "sourceType": "news", "reliability": 0.75, "region": "India" },
+    { "id": "et-markets", "name": "The Economic Times: Markets", "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "category": "Macro & currency", "publisher": "The Economic Times", "sourceType": "news", "reliability": 0.75, "region": "India" },
+    { "id": "mint-tech", "name": "Mint: Technology", "url": "https://www.livemint.com/rss/technology", "category": "Tools & productivity", "publisher": "Mint", "sourceType": "news", "reliability": 0.75, "region": "India" },
+    { "id": "inc42", "name": "Inc42", "url": "https://inc42.com/feed/", "category": "Tools & productivity", "publisher": "Inc42", "sourceType": "news", "reliability": 0.65, "region": "India" },
+    { "id": "finextra", "name": "Finextra", "url": "https://www.finextra.com/rss/headlines.aspx", "category": "Security & compliance", "publisher": "Finextra", "sourceType": "news", "reliability": 0.75, "region": "Europe" },
+    { "id": "bankingdive", "name": "Banking Dive", "url": "https://www.bankingdive.com/feeds/news/", "category": "Security & compliance", "publisher": "Banking Dive", "sourceType": "news", "reliability": 0.75, "region": "North America" },
+    { "id": "eu-presscorner", "name": "European Commission Press Corner", "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en", "category": "Regulation", "publisher": "European Commission", "sourceType": "regulator", "reliability": 0.98, "region": "Europe", "defaultLocation": { "place": "Brussels", "country": "Belgium", "lat": 50.85, "lng": 4.35 } },
+    { "id": "euractiv", "name": "Euractiv", "url": "https://www.euractiv.com/feed/", "category": "Regulation", "publisher": "Euractiv", "sourceType": "news", "reliability": 0.8, "region": "Europe", "defaultLocation": { "place": "Brussels", "country": "Belgium", "lat": 50.85, "lng": 4.35 } },
+    { "id": "politico-eu", "name": "Politico Europe", "url": "https://www.politico.eu/feed/", "category": "Regulation", "publisher": "Politico Europe", "sourceType": "news", "reliability": 0.8, "region": "Europe", "defaultLocation": { "place": "Brussels", "country": "Belgium", "lat": 50.85, "lng": 4.35 } },
+    { "id": "nist", "name": "NIST news", "url": "https://www.nist.gov/news-events/news/rss.xml", "category": "Regulation", "publisher": "NIST", "sourceType": "regulator", "reliability": 0.95, "region": "North America", "defaultLocation": { "place": "Gaithersburg", "country": "United States of America", "lat": 39.14, "lng": -77.2 } }
+  ]
+}

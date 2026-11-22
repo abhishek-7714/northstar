@@ -1,0 +1,21 @@
+# Render Blueprint: one always-on web service from the Dockerfile, with a persistent disk for SQLite + app state.
+# NOTE: persistent disks are only available on paid instance types, and a service with a disk runs exactly one instance.
+services:
+  - type: web
+    name: northstar-demo
+    runtime: docker
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: northstar-data
+      mountPath: /app/.data
+      sizeGB: 1
+    envVars:
+      - key: NORTHSTAR_SCHEDULER
+        value: "on"
+      # Optional extras (leave unset for the fictional demo; secrets must be entered in the Render dashboard, never committed):
+      # - key: NORTHSTAR_ACCESS_PASSWORD
+      #   sync: false
+      # - key: ATLASSIAN_BASE_URL / ATLASSIAN_EMAIL / ATLASSIAN_API_TOKEN   (live Confluence/Jira; leave unset to use the snapshot)
