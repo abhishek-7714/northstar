@@ -44,7 +44,7 @@ export const cleanSummary = (s: string | undefined, max = 420) => {
 export const headlineKey = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export const contentHash = (headline: string, summary: string) => sha1(headlineKey(headline) + "|" + headlineKey(summary).slice(0, 200));
 
-import { COUNTRY_PLACES } from "./geo";
+import { COUNTRY_PLACES, entityLocation } from "./geo";
 // ---- location (gazetteer): places explicitly mentioned in headline/summary. Never guessed. ----
 interface Place { re: RegExp; geo: GeoPoint }
 const P = (names: string[], place: string, country: string, lat: number, lng: number): Place => ({
@@ -93,6 +93,15 @@ export function extractLocation(text: string): GeoPoint | null {
     if (m && (best === null || m.index < best.idx)) best = { idx: m.index, geo: p.geo };
   }
   return best?.geo ?? null;
+}
+
+/**
+ * Best location for one article, strongest evidence first: a place in the headline, the feed's own location, the company the
+ * headline is about, a place in the summary, the company in the summary. A passing country mention in a summary
+ * (e.g. "... rivals in China") must not outrank the company the story is about. Null when nothing applies.
+ */
+export function locate(headline: string, summary: string, institution?: GeoPoint | null): GeoPoint | null {
+  return extractLocation(headline) ?? institution ?? entityLocation(headline) ?? extractLocation(summary) ?? entityLocation(summary) ?? null;
 }
 
 export function parseDate(s: string | undefined | null): string | null {

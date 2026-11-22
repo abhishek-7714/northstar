@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { feature } from "topojson-client";
+import { feature, mesh } from "topojson-client";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import type { Topology } from "topojson-specification";
 import countriesTopo from "world-atlas/countries-110m.json";
@@ -30,6 +30,35 @@ const IMPACT_SIZE: Record<Impact, number> = { critical: 0.038, high: 0.031, medi
 const REGION_CENTER: Record<string, [number, number]> = {
   "North America": [40, -100], Europe: [50, 12], India: [21, 78], "Asia Pacific": [8, 115], "Latin America": [-15, -60],
 };
+
+const MARKER_GAP = 0.12; // minimum distance between marker centres on the unit sphere
+
+/**
+ * Stories concentrated in one place would stack into an unreadable blob. The most material event keeps the true location; the
+ * others are placed on a sunflower spiral around it until they clear every marker already placed (a thin line links each back
+ * to the real place, so the layout never misleads). Deterministic: same events, same layout.
+ */
+function layoutMarkers(events: NewsEvent[]) {
+  const out = new Map<string, { pos: THREE.Vector3; anchor: THREE.Vector3 }>();
+  const placed: THREE.Vector3[] = [];
+  const order = events.filter((e) => e.location).sort((a, b) => b.materiality - a.materiality || a.id.localeCompare(b.id));
+  for (const e of order) {
+    const anchor = latLng(e.location!.lat, e.location!.lng, 1).normalize();
+    const east = new THREE.Vector3(0, 1, 0).cross(anchor);
+    if (east.lengthSq() < 1e-6) east.set(1, 0, 0);
+    east.normalize();
+    const north = anchor.clone().cross(east).normalize();
+    let pos = anchor;
+    for (let k = 0; k < 150; k++) {
+      const r = MARKER_GAP * 0.9 * Math.sqrt(k), th = k * 2.39996;
+      const cand = k === 0 ? anchor : anchor.clone().addScaledVector(east, Math.cos(th) * r).addScaledVector(north, Math.sin(th) * r).normalize();
+      if (placed.every((q) => q.distanceTo(cand) >= MARKER_GAP)) { pos = cand; break; }
+    }
+    placed.push(pos);
+    out.set(e.id, { pos, anchor });
+  }
+  return out;
+}
 
 export const latLng = (lat: number, lng: number, r = 1) => {
   const phi = ((90 - lat) * Math.PI) / 180;
@@ -182,14 +211,49 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const markerById = new Map<string, THREE.Group>();
     const disposables: { dispose: () => void }[] = [hexGeo, hexMat];
 
+    // Minimal country boundaries: one thin line layer, built once from the same topology as the land.
+    {
+      const lines = mesh(topo, topo.objects.countries as never) as unknown as GeoJSON.MultiLineString;
+      const verts: number[] = [];
+      const seg = (a: number[], b: number[]) => { const A = latLng(a[1], a[0], 1.0045), B = latLng(b[1], b[0], 1.0045); verts.push(A.x, A.y, A.z, B.x, B.y, B.z); };
+      for (const line of lines.coordinates) {
+        for (let i = 1; i < line.length; i++) {
+          const a = line[i - 1], b = line[i];
+          if (Math.abs(b[0] - a[0]) > 180 || (a[1] < -58 && b[1] < -58)) continue; // antimeridian jump, Antarctica
+          const steps = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / 1.5));
+          let prev = a;
+          for (let k = 1; k <= steps; k++) { const t = k / steps, cur = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; seg(prev, cur); prev = cur; }
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
+      const mat = new THREE.LineBasicMaterial({ color: 0x4a72d8, transparent: true, opacity: 0.85, depthWrite: false });
+      world.add(new THREE.LineSegments(geo, mat));
+      disposables.push(geo, mat);
+    }
+    let layout = new Map<string, { pos: THREE.Vector3; anchor: THREE.Vector3 }>();
+
     const updateMarkers = () => {
       markerGroup.children.slice().forEach((c) => markerGroup.remove(c));
       hitTargets.length = 0; pulses.length = 0; markerById.clear();
       const { events, selectedId, now } = propsRef.current;
+      layout = layoutMarkers(events);
       for (const e of events) {
         if (!e.location) continue;
         const g = new THREE.Group();
-        const n = latLng(e.location.lat, e.location.lng, 1).normalize();
+        const lay = layout.get(e.id)!;
+        const n = lay.pos;
+        if (lay.pos.distanceTo(lay.anchor) > 1e-4) {
+          // Displaced marker: a small dot at the true place and a faint line to the marker, so the layout never misleads.
+          const pts = Array.from({ length: 9 }, (_, i) => lay.anchor.clone().lerp(lay.pos, i / 8).normalize().multiplyScalar(1.0042));
+          const lineM = new THREE.LineBasicMaterial({ color: 0x3567f6, transparent: true, opacity: 0.6, depthWrite: false });
+          const lineG = new THREE.BufferGeometry().setFromPoints(pts);
+          markerGroup.add(new THREE.Line(lineG, lineM));
+          const dot = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 10, 10), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: 0.7 }));
+          dot.position.copy(lay.anchor.clone().multiplyScalar(1.0045));
+          markerGroup.add(dot);
+          disposables.push(lineM, lineG, dot.geometry, dot.material as THREE.Material);
+        }
         g.position.copy(n.clone().multiplyScalar(1.004));
         g.lookAt(n.clone().multiplyScalar(2));
         const filtered = e.feed === "filtered";
@@ -197,7 +261,7 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         const rec = Math.max(0, 1 - (+new Date(now) - +new Date(e.lastUpdated)) / (72 * 3600_000));
         const sel = selectedId === e.id;
 
-        const ringR = 0.05 + 0.014 * Math.sqrt(e.articleCount);
+        const ringR = Math.min(0.085, 0.045 + 0.011 * Math.sqrt(e.articleCount));
         const ring = new THREE.Mesh(new THREE.RingGeometry(ringR, ringR + 0.0045, 48), new THREE.MeshBasicMaterial({ color: 0x3567f6, transparent: true, opacity: filtered ? 0.25 : 0.5, side: THREE.DoubleSide, depthWrite: false }));
         g.add(ring);
         const stemH = 0.045;
@@ -235,7 +299,7 @@ const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       const e = events.find((x) => x.id === selectedId);
       if (!e) return;
       if (!e.location) return;
-      const from = latLng(e.location.lat, e.location.lng, 1.01);
+      const from = (layout.get(e.id)?.pos ?? latLng(e.location.lat, e.location.lng, 1).normalize()).clone().multiplyScalar(1.01);
       for (const m of e.affectedMarkets) {
         const c = REGION_CENTER[m];
         if (!c) continue;

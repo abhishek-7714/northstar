@@ -1,4 +1,5 @@
-import { extractLocation } from "../src/lib/engine/normalize";
+import { extractLocation, locate } from "../src/lib/engine/normalize";
+import { pickEventLocation } from "../src/lib/engine/store";
 import { entityLocation, sourceLocation } from "../src/lib/engine/geo";
 import { fingerprint } from "../src/lib/engine/cluster";
 
@@ -25,6 +26,12 @@ check("G12. Indian company maps to India; Chinese lab to China", hq("Infosys win
 check("G13. Earliest-named company wins", hq("DeepSeek undercuts OpenAI on price") === "China");
 check("G14. Company headquarters never affects clustering", fp({ place: "x", country: "United States of America", lat: 0, lng: 0, basis: "entity" }).country === null);
 check("G15. A real place in the text still outranks the company", txt("Anthropic opens an office in Tokyo") === "Japan");
+
+check("G16. A passing country mention in the summary does not outrank the company the headline is about", locate("Anthropic prices its IPO at $83 per share", "The AI giant, valued at $1.5 trillion, competes with rivals in China.")?.country === "United States of America");
+check("G17. A place in the headline still wins", locate("Anthropic opens Tokyo office", "")?.country === "Japan");
+const L = (country: string, basis: string) => ({ place: country, country, lat: 0, lng: 0, basis }) as never;
+check("G18. An event sits where most of its coverage says, not where one outlier does", pickEventLocation([L("China", "text"), L("United States of America", "entity"), L("United States of America", "entity")])?.country === "United States of America");
+check("G19. Approximate publisher locations count for little in the vote", pickEventLocation([L("India", "source"), L("India", "source"), L("United States of America", "entity")])?.country === "United States of America");
 
 console.log(`\ngeography: ${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
