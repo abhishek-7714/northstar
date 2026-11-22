@@ -34,7 +34,7 @@ const check = (name: string, ok: boolean, detail = "") => { results.push({ name,
   const base = `http://127.0.0.1:${port}`;
   const mk = (id: string, publisher: string, sourceType: string, reliability: number) => ({ id: `fx-${id}`, name: `Fixture ${publisher}`, url: `${base}/feed-${id}.xml`, category: "AI & models", publisher, sourceType, reliability, region: "North America" });
   const cfgPath = path.join(DIR, "verify-sources.json");
-  fs.writeFileSync(cfgPath, JSON.stringify({ gdelt: { id: "gdelt", name: "GDELT", enabled: false, maxRecordsPerQuery: 1, minIntervalMs: 1, queries: [] }, eventRegistry: { id: "eventregistry", name: "ER", enabled: false, requiresEnv: "X", keywords: [] }, rss: [mk("a", "Fixture Wire A", "news", 0.8), mk("b", "Fixture OpenAI News", "primary", 0.95), mk("c", "Fixture Wire C", "news", 0.7)] }));
+  fs.writeFileSync(cfgPath, JSON.stringify({ eventRegistry: { id: "eventregistry", name: "ER", enabled: false, requiresEnv: "X", keywords: [] }, rss: [mk("a", "Fixture Wire A", "news", 0.8), mk("b", "Fixture OpenAI News", "primary", 0.95), mk("c", "Fixture Wire C", "news", 0.7)] }));
   process.env.NORTHSTAR_SOURCES_FILE = cfgPath;
 
   const { db } = await import("../src/lib/engine/db");

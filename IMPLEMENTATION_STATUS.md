@@ -5,7 +5,7 @@ Last verified: 22 Nov 2026. "Verified" means exercised in this repo with the res
 ## Completed and verified
 | Area | Result |
 |---|---|
-| RSS/Atom connector (30 vetted feeds) | **Verified live.** First real run: 551 articles from 30 real feeds (conditional GET, cursors, retry/backoff). `30 of 31 sources healthy` (the 31st is GDELT). |
+| RSS/Atom connector (30 vetted feeds; the only live news source) | **Verified live.** First real run: 551 articles from 30 real feeds (conditional GET, cursors, retry/backoff). `30 of 31 sources healthy` (the 31st is GDELT). |
 | Normalisation | Canonical URL (tracking params stripped, original URL kept), content hash, language, author, snippet, location-with-basis, entities, topics, raw metadata. Publisher URL is never replaced by an aggregator URL. |
 | Article dedupe | Real run removed 3 duplicates. Harness: syndicated copy with a different URL is removed; tracking-param variant maps to the same article. |
 | Event clustering | Incremental average-link-style assignment; stable event ids; new coverage updates the existing event (harness checks 12–12d). Unrelated stories are not merged on one shared mention. |
@@ -38,8 +38,11 @@ Last verified: 22 Nov 2026. "Verified" means exercised in this repo with the res
 - **Bug found by that test:** after a restart the new process joined the dead process's job and nothing ran for up to ~13 minutes. Stale detection is now ~75 s and boot catch-up waits for it; verified by redeploying onto a volume holding a stuck job (recovered and ran, 508 events).
 - Data is fictional, so the login is optional; the one hard guard is write-back on a public instance with no login (it would let anyone use your Atlassian token).
 
+## GDELT removed (22 Nov 2026)
+GDELT was dropped: from this network and from Railway it was throttled (HTTP 429), reset TLS, or returned "Invalid query", never delivered an article, and made every refresh take ~3.5 minutes. Removing it plus the earlier circuit-breaker/time-budget work (a provider can now delay a job by at most 40 s; RSS 40 s, API providers 70 s) leaves refreshes at ~20 s locally. Source registration also deletes stale rows so a removed provider can't linger in Pipeline health.
+Candidate replacements tested for reachability from this network (no key unless stated): Hacker News Algolia API works; Federal Register API works (US regulation, 1,635 AI-related documents); arXiv API works over HTTPS; Google News RSS works but its links are news.google.com redirects, not publisher URLs (provenance rule), so not recommended; Guardian and NewsAPI.org need a free key; SEC EDGAR returned 403 (needs a registered User-Agent). None of these is implemented yet.
+
 ## Not verified / incomplete (be sceptical of these)
-- **GDELT: implemented, NOT verified live.** From this machine GDELT resets the TLS handshake and answers plain HTTP with 429 even at 7 s spacing (IP-level throttling). The connector handles both (HTTP fallback, rate-limit detection, retries, backoff) and degrades cleanly, but no real GDELT article has been ingested here. Test from another network.
 - **Event Registry: implemented, UNVERIFIED** (needs `EVENT_REGISTRY_API_KEY`; shows "Needs credentials").
 - **LLM verification layer: implemented, UNVERIFIED** (needs `ANTHROPIC_API_KEY`). Without it the rule catalogue does the analysis and every story says so under "Analysis limitations".
 - **Atlassian live REST mode: UNVERIFIED** (no API token). Internal passages come from the synced snapshot of the real site, labelled as such.
@@ -52,7 +55,7 @@ Last verified: 22 Nov 2026. "Verified" means exercised in this repo with the res
 - Desktop only, as requested; no mobile/tablet testing was done.
 
 ## Required credentials (all optional)
-`ATLASSIAN_*` (live Confluence/Jira), `EVENT_REGISTRY_API_KEY`, `ANTHROPIC_API_KEY`. RSS and GDELT need none.
+`ATLASSIAN_*` (live Confluence/Jira), `EVENT_REGISTRY_API_KEY`, `ANTHROPIC_API_KEY`. RSS needs none.
 
 ## How to verify live ingestion yourself
 1. `npm run ingest` → expect "discovered ~500+, new …", failures listing only providers that are down.

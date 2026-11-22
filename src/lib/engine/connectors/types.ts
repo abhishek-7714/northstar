@@ -10,7 +10,7 @@ export interface RawArticle {
   author?: string;
   language?: string;
   sourceId: string; // configured source (feed/query) this came from
-  connector: string; // "rss" | "gdelt" | "eventregistry"
+  connector: string; // "rss" | "eventregistry"
   sourceType: SourceType;
   reliability: number; // 0..1 prior for the publisher/source
   location?: GeoPoint | null;
@@ -32,7 +32,7 @@ export interface FetchResult {
   nextCursor: string | null;
   httpStatus?: number;
   notModified?: boolean;
-  /** Partial failures (e.g. one GDELT query failed) that did not abort the run. */
+  /** Partial failures (e.g. one query of a multi-query provider failed) that did not abort the run. */
   warnings?: string[];
 }
 
@@ -43,10 +43,10 @@ export class ConnectorError extends Error {
   }
 }
 
-/** A configured source: one RSS feed, one GDELT query-set, one Event Registry query-set. */
+/** A configured source: one RSS feed or one Event Registry query-set. */
 export interface SourceConnector {
   id: string;
-  kind: "rss" | "gdelt" | "eventregistry";
+  kind: "rss" | "eventregistry";
   name: string;
   url?: string;
   category?: string;

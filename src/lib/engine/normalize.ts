@@ -96,7 +96,7 @@ export function extractLocation(text: string): GeoPoint | null {
 
 export function parseDate(s: string | undefined | null): string | null {
   if (!s) return null;
-  // GDELT format 20261122T043000Z
+  // compact ISO form 20261122T043000Z (also accepted)
   const g = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s);
   const d = g ? new Date(Date.UTC(+g[1], +g[2] - 1, +g[3], +g[4], +g[5], +g[6])) : new Date(s);
   return isNaN(+d) ? null : d.toISOString();

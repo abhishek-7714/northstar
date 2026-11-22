@@ -19,7 +19,7 @@ Hosting (Docker, optional login, Confluence permissions): see `HOSTING.md`.
 The top-bar switch chooses **Live** (ingested news) or **Demo data** (seeded illustrative stories). They are never mixed and demo stories are never labelled live.
 
 ## Architecture (src/lib/engine)
-    sources.config.json  → connectors/{rss,gdelt,eventregistry}.ts → normalize.ts → store.ts (SQLite)
+    sources.config.json  → connectors/{rss,eventregistry}.ts → normalize.ts → store.ts (SQLite)
     store.ts: article dedupe (canonical URL, content hash, headline similarity) → incremental event clustering
     intel/signals.ts + analyze.ts: relevance gate → assumption matching → impact/direction/confidence → recommendations
     ingest.ts: async jobs, per-connector isolation, retry/backoff, DB-backed lock (refresh requests coalesce)
@@ -28,11 +28,11 @@ The top-bar switch chooses **Live** (ingested news) or **Demo data** (seeded ill
 Human decisions (feedback, approvals, owner responses) live in `.data/state.json`, keyed by stable event id, so re-analysis never overwrites them.
 
 ## Operate
-- **Providers**: RSS/Atom and GDELT need no key. Event Registry needs `EVENT_REGISTRY_API_KEY`. An LLM verification layer needs `ANTHROPIC_API_KEY`.
+- **Providers**: RSS/Atom needs no key. Event Registry needs `EVENT_REGISTRY_API_KEY`. An LLM verification layer needs `ANTHROPIC_API_KEY`.
 - **Manual refresh**: the Refresh button (For You / Explore / Settings) or `curl -X POST localhost:3100/api/refresh` (returns 202 + job id; poll `GET /api/refresh?job=<id>`).
 - **Job history & source health**: Settings → Source engine, or `GET /api/refresh`, or `sqlite3 .data/northstar.db "select * from jobs order by started_at desc limit 5"`.
 - **Add an RSS feed**: append an object to `rss` in `src/lib/engine/sources.config.json` (id, name, url, category, publisher, sourceType, reliability). Fetch the URL first and confirm it parses; never guess a feed URL.
 - **Add a connector**: implement `SourceConnector` (`connectors/types.ts`: `fetch(ctx) → {articles, nextCursor}`), register it in `connectors/index.ts → buildConnectors()`. The pipeline needs no change.
 - **Demo ↔ live**: top-bar switch (stored per user in app state).
-- **Troubleshoot**: Settings → Source engine shows each source's last error. `rate-limited` = provider throttled us (we back off up to 30 min); `Needs credentials` = a key is missing; `Failing` = no successful run yet. GDELT is throttled per IP and can reset TLS from some networks; the connector retries over HTTP and reports the real error.
+- **Troubleshoot**: Settings → Source engine shows each source's last error. `rate-limited` = provider throttled us (we back off up to 30 min); `Needs credentials` = a key is missing; `Failing` = no successful run yet.
 - **Deploy**: run one web process (scheduler on) or run web with `NORTHSTAR_SCHEDULER=off` plus one `npm run worker`. The engine uses SQLite on local disk, so use a persistent volume; serverless platforms need Postgres (see status file).

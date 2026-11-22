@@ -20,7 +20,7 @@ const g = globalThis as unknown as { __nsJobRunning?: string | null };
 export const STALE_MS = 75_000; // a running job must show a heartbeat within this window (beats every 20s: ~3 missed beats = dead)
 const HEARTBEAT_MS = 20_000;
 /** Wall-clock cap per provider: a slow or throttled source can delay a job by at most this much. */
-const budgetFor = (kind: string) => (kind === "gdelt" || kind === "eventregistry" ? 70_000 : 40_000); // healthy GDELT needs ~40s (7 queries, 5.5s apart)
+const budgetFor = (kind: string) => (kind === "eventregistry" ? 70_000 : 40_000);
 const emptyStats = (): JobStats => ({ phase: "queued", connectors: {}, discovered: 0, added: 0, updated: 0, duplicates: 0, seen: 0, eventsCreated: 0, eventsUpdated: 0, analysed: 0, analysisFailed: 0, filtered: 0, newNotifications: 0, failures: [] });
 
 const rowToJob = (r: Record<string, string | null>): JobRow => ({ id: r.id!, trigger: r.trigger!, status: r.status as JobRow["status"], started_at: r.started_at!, finished_at: r.finished_at, stats: r.stats_json ? JSON.parse(r.stats_json) : emptyStats(), error: r.error });
@@ -113,8 +113,8 @@ async function execute(jobId: string, trigger: string) {
     save(jobId, stats);
   };
 
-  // GDELT is slow (rate-limited); run it alongside the RSS pool so one provider never blocks the others.
-  const slow = active.filter((c) => c.kind === "gdelt" || c.kind === "eventregistry");
+  // API providers run alongside the RSS pool so one provider never blocks the others.
+  const slow = active.filter((c) => c.kind === "eventregistry");
   const fast = active.filter((c) => !slow.includes(c));
   await Promise.all([pool(fast, 6, runOne), ...slow.map(runOne)]);
 

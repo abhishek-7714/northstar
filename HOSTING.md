@@ -40,4 +40,3 @@ On a public deployment with no login, write-back is refused (anyone with the URL
 - **Redeploys are safe**: data persists, and a job interrupted by a restart is detected as abandoned (heartbeat) within about 75 seconds; the next scheduled run replaces it.
 - **Scaling**: don't run two web instances against one database; run one instance.
 - **Logs**: `docker logs <container>` shows `[northstar] scheduled refresh …` lines. Job history and source health are in Settings → Source engine.
-- **GDELT** may be throttled from some hosting IPs; the app keeps working on RSS and shows GDELT as failing in Pipeline health.
